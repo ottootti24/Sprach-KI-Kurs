@@ -20,20 +20,20 @@ body.dark{
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;transition:background .3s,color .3s}
 .wrap{max-width:1050px;margin:0 auto}
-header{background:linear-gradient(120deg,#4f46e5,#7c3aed 60%,#db2777);color:#fff;padding:28px 20px 34px;position:relative}
-header h1{font-size:1.75rem;margin-bottom:4px}
-header p{opacity:.92;max-width:760px}
+header{background:linear-gradient(120deg,#4f46e5,#7c3aed 60%,#db2777);color:#fff;padding:18px 20px 20px;position:relative}
+header h1{font-size:1.4rem;margin-bottom:2px}
+header p{opacity:.92;max-width:760px;margin:2px 0 10px;font-size:.95rem}
 #darkbtn{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.18);border:none;color:#fff;font-size:1.1rem;border-radius:10px;padding:8px 12px;cursor:pointer}
 #soundbtn{position:absolute;top:16px;right:64px;background:rgba(255,255,255,.18);border:none;color:#fff;font-size:1.1rem;border-radius:10px;padding:8px 12px;cursor:pointer}
 .rankchip{background:var(--chip4);border-radius:99px;padding:4px 14px;font-weight:700;white-space:nowrap}
 #qtimerfill{height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1s linear}
 #qtimerwrap{margin-top:6px}
-.progress{margin-top:14px;background:rgba(255,255,255,.18);border-radius:99px;padding:6px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.progress{margin-top:10px;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .progress .bar{flex:1;min-width:160px;height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
 .progress .bar div{height:100%;width:0%;background:#fff;border-radius:99px;transition:width .5s}
 .modchip{font-size:.78rem;background:rgba(255,255,255,.2);padding:4px 11px;border-radius:99px;white-space:nowrap;transition:.3s}
 .modchip.done{background:#22c55e;color:#06331a;font-weight:600}
-nav{max-width:1050px;margin:-16px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap}
+nav{max-width:1050px;margin:8px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap}
 nav button{border:none;cursor:pointer;font-size:.86rem;padding:10px 14px;border-radius:12px 12px 0 0;background:#dde3f0;color:#5b6478;font-weight:600;transition:.2s}
 body.dark nav button{background:#1e2941;color:#9aa5bf}
 nav button.active{background:var(--card);color:var(--accent);box-shadow:0 -3px 10px rgba(30,36,51,.08)}
@@ -214,7 +214,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 <header>
   <div class="wrap">
     <h1>🧠 Sprach-KI Entdeckerlab</h1>
-    <p>Elf Stationen zum Entdecken: Wie verstehen Computer, Übersetzungsprogramme und KI unsere Sprache – und warum übersetzen sie manchmal so herrlich schief? Sammle <b>Entdecker-Punkte</b> und hol dir am Ende deine Urkunde!</p>
+    <p>Elf Stationen: Wie verstehen Computer und KI unsere Sprache – und warum übersetzen sie so herrlich schief? Sammle <b>Entdecker-Punkte</b> und hol dir deine Urkunde!</p>
     <button id="soundbtn" title="Ton an/aus">🔊</button>
     <button id="darkbtn" title="Dunkel-Modus umschalten">🌙</button>
     <div class="progress">
@@ -224,7 +224,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
       <span style="font-weight:700;white-space:nowrap">⭐ <span id="pts">0</span> / 755 Punkte</span>
       <span id="rank" class="rankchip">🥚 KI-Frischling</span>
     </div>
-    <div class="progress" style="background:transparent;padding:6px 0 0">
+    <div class="progress" style="background:transparent;padding:2px 0 0">
       <span class="modchip" id="c1">1 Tokens</span><span class="modchip" id="c2">2 Wort-Karte</span><span class="modchip" id="c3">3 Nächstes Wort</span><span class="modchip" id="c4">4 Generator</span><span class="modchip" id="c5">5 Übersetzung</span><span class="modchip" id="c6">6 Falle</span><span class="modchip" id="c7">7 Signale</span><span class="modchip" id="c8">8 Zeitreise</span><span class="modchip" id="c9">9 Grenzen</span><span class="modchip" id="c10">10 Quiz</span><span class="modchip" id="c11">11 Neuralese</span>
     </div>
   </div>
