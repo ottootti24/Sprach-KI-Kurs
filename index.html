@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprach-KI Entdeckerlab – Wie Computer Sprachen verstehen</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1e2433; --muted:#5b6478;
+  --accent:#4f46e5; --accent2:#7c3aed; --ok:#16a34a; --warn:#dc2626;
+  --chip1:#eef2ff; --chip2:#fdf4ff; --chip3:#ecfeff; --chip4:#fefce8;
+  --border:#e3e8f2; --radius:16px;
+  font-size:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#4f46e5,#7c3aed 60%,#db2777);color:#fff;padding:28px 20px 22px}
+.wrap{max-width:1050px;margin:0 auto}
+header h1{font-size:1.7rem;margin-bottom:4px}
+header p{opacity:.92;max-width:720px}
+.progress{margin-top:16px;background:rgba(255,255,255,.18);border-radius:99px;padding:6px 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.progress .bar{flex:1;min-width:160px;height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.progress .bar div{height:100%;width:0%;background:#fff;border-radius:99px;transition:width .5s}
+.modchip{font-size:.8rem;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:99px;white-space:nowrap;transition:.3s}
+.modchip.done{background:#22c55e;color:#06331a;font-weight:600}
+nav{max-width:1050px;margin:-18px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap}
+nav button{border:none;cursor:pointer;font-size:.95rem;padding:10px 18px;border-radius:12px 12px 0 0;background:#dde3f0;color:var(--muted);font-weight:600;transition:.2s}
+nav button.active{background:var(--card);color:var(--accent);box-shadow:0 -3px 10px rgba(30,36,51,.08)}
+main{max-width:1050px;margin:0 auto 60px;padding:0 20px}
+section.card{display:none;background:var(--card);border-radius:0 var(--radius) var(--radius) var(--radius);padding:26px;box-shadow:0 4px 18px rgba(30,36,51,.07)}
+section.card.active{display:block}
+h2{font-size:1.25rem;margin-bottom:6px;color:var(--accent)}
+.lead{color:var(--muted);margin-bottom:18px;max-width:760px}
+.explain{background:#f1f5ff;border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.95rem}
+.explain b{color:var(--accent)}
+textarea,input[type=text]{width:100%;border:2px solid var(--border);border-radius:10px;padding:12px;font:inherit;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
+.btn{border:none;cursor:pointer;font:inherit;font-weight:600;padding:10px 20px;border-radius:10px;background:var(--accent);color:#fff;transition:.2s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:#eef0f8;color:var(--ink)}
+.btn.green{background:var(--ok)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.presets button{font-size:.85rem;background:var(--chip1);border:1px solid var(--border);color:var(--accent);border-radius:99px;padding:5px 14px;cursor:pointer}
+.tokens{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:30px}
+.tok{padding:6px 12px;border-radius:9px;font-weight:600;font-size:.95rem;animation:pop .25s}
+.tok small{display:block;font-weight:400;font-size:.7rem;opacity:.75;font-family:monospace}
+.tok.w{background:var(--chip1);color:#3730a3}
+.tok.p{background:#f1f5f9;color:#475569}
+.tok.n{background:#fff7ed;color:#9a3412}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.stats{margin-top:14px;color:var(--muted);font-size:.95rem}
+.stats b{color:var(--ink)}
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+@media(max-width:820px){.two-col{grid-template-columns:1fr}}
+#vecmap{width:100%;height:auto;background:#fafbff;border:2px solid var(--border);border-radius:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+#vecinfo{margin-top:14px;min-height:70px}
+#vecinfo .near{display:inline-block;background:var(--chip2);border-radius:99px;padding:4px 12px;margin:3px;font-weight:600;color:#86198f}
+.vecbtn{margin-top:10px}
+.tr-de{font-size:1.15rem;font-weight:600;margin:8px 0}
+.tr-words{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wchip{border:2px dashed var(--border);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;transition:.2s}
+.wchip:hover{border-color:var(--accent)}
+.wchip.open{border-style:solid;border-color:var(--accent);background:var(--chip1)}
+.wchip .lit{display:block;font-size:.78rem;font-weight:400;color:#b91c1c;min-height:1em;margin-top:2px}
+.tr-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:700px){.tr-cols{grid-template-columns:1fr}}
+.trbox{border-radius:12px;padding:16px;min-height:90px}
+.trbox h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.trbox.lit{background:#fef2f2;border:1px solid #fecaca}
+.trbox.lit h3{color:#b91c1c}
+.trbox.ai{background:#f0fdf4;border:1px solid #bbf7d0}
+.trbox.ai h3{color:#15803d}
+.trbox p{font-size:1.05rem}
+.trbox .why{margin-top:10px;font-size:.85rem;color:var(--muted);display:none}
+#quizarea{max-width:680px}
+.qq{font-size:1.15rem;font-weight:600;margin:14px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;font:inherit;padding:13px 16px;border-radius:12px;border:2px solid var(--border);background:#fff;cursor:pointer;transition:.15s}
+.opts button:hover:not(:disabled){border-color:var(--accent);background:var(--chip1)}
+.opts button.correct{border-color:var(--ok);background:#f0fdf4;font-weight:600}
+.opts button.wrong{border-color:var(--warn);background:#fef2f2}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-top:8px}
+.qbar{height:8px;background:#e8ecf7;border-radius:99px;overflow:hidden;margin-top:6px}
+.qbar div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .4s}
+.qfeed{margin-top:14px;padding:12px 16px;border-radius:10px;display:none}
+.qfeed.ok{display:block;background:#f0fdf4;border:1px solid #bbf7d0}
+.qfeed.bad{display:block;background:#fef2f2;border:1px solid #fecaca}
+.qresult{text-align:center;padding:30px 10px}
+.qresult .big{font-size:2.6rem;font-weight:800;background:linear-gradient(90deg,var(--accent),#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+details.tips{margin-top:22px;border:1px dashed var(--border);border-radius:12px;padding:12px 16px;background:#fbfcff;font-size:.9rem;color:var(--muted)}
+details.tips summary{cursor:pointer;font-weight:600;color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🧠 Sprach-KI Entdeckerlab</h1>
+    <p>Wie verstehen Computer, Übersetzungsprogramme und KI eigentlich unsere Sprache? Arbeite die vier Stationen durch – dein Fortschritt wird oben angezeigt.</p>
+    <div class="progress">
+      <span style="font-weight:600">Fortschritt</span>
+      <div class="bar"><div id="pbar"></div></div>
+      <span id="pnum" style="font-weight:700">0 / 4</span>
+    </div>
+    <div class="progress" style="background:transparent;padding:8px 0 0">
+      <span class="modchip" id="chip1">1 · Tokenisierung</span>
+      <span class="modchip" id="chip2">2 · Wort-Vektoren</span>
+      <span class="modchip" id="chip3">3 · Übersetzung</span>
+      <span class="modchip" id="chip4">4 · Quiz</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button data-sec="s1" class="active">1 · Tokenisierung</button>
+  <button data-sec="s2">2 · Wort-Vektoren</button>
+  <button data-sec="s3">3 · Übersetzungs-Vergleich</button>
+  <button data-sec="s4">4 · Quiz</button>
+</nav>
+
+<main>
+  <section class="card active" id="s1">
+    <h2>Station 1: Aus Text werden Zahlen</h2>
+    <p class="lead">Ein Computer versteht keine Wörter – er kennt nur Zahlen. Der erste Schritt: Der Text wird in kleine Stücke zerlegt, sogenannte <b>Tokens</b>. Jedes Token bekommt eine Nummer (ID). Probiere es aus!</p>
+    <textarea id="tokinput" rows="3">Ich zerbreche mir den Kopf über Donaudampfschifffahrt!</textarea>
+    <div class="presets">
+      <span style="align-self:center;color:var(--muted);font-size:.85rem">Beispiele:</span>
+      <button data-t="Ich zerbreche mir den Kopf über Donaudampfschifffahrt!">🧩 Redewendung + Riesenwort</button>
+      <button data-t="The cat sat on the mat.">🐱 Englisch: kurze Wörter</button>
+      <button data-t="Fußballweltmeisterschaftssieger">⚽ Kompositum-Monster</button>
+      <button data-t="Ich ❤️ Berlin!!!">❤️ Mit Emoji</button>
+    </div>
+    <div style="margin-top:14px"><button class="btn" id="tokbtn">⚙️ Tokenisieren</button></div>
+    <div class="tokens" id="tokout"></div>
+    <div class="stats" id="tokstats"></div>
+    <div class="explain" id="tokexplain">
+      <b>Was du hier siehst:</b> Jedes kleine Kästchen ist ein Token – darunter steht seine ID, die Nummer, mit der der Computer weiterarbeitet. Beobachte: <i>Donaudampfschifffahrt</i> wird zerlegt, weil das Programm unbekannte lange Wörter in bekannte Bausteine schneidet (so wie <b>Donau</b> + <b>dampf</b> + <b>schiff</b> + <b>fahrt</b>). Zeichensetzung und Emojis sind eigene Tokens. Wörter wie <i>der</i> oder <i>mir</i> sind kurz – aber Achtung: sie liefern fast keine Bedeutung.
+    </div>
+    <details class="tips"><summary>👩‍🏫 Info für Lehrkräfte</summary>
+      Echte Tokenizer (z. B. BPE in GPT-Modellen) arbeiten ähnlich, nur mit statistisch gelernten Bausteinen. Lassen Sie Schüler:innen raten, welcher Satz mehr Tokens braucht: der deutsche mit Komposita oder die englische Übersetzung. Das erklärt, warum Übersetzung für Deutsch oft „teurer“ ist. Verbinden Sie mit Station 3.
+    </details>
+  </section>
+
+  <section class="card" id="s2">
+    <h2>Station 2: Die Karte der Wörter</h2>
+    <p class="lead">KI-Sprachmodelle wandeln jedes Token in eine Liste von Zahlen um – ein <b>Wort-Vektor</b> (Embedding). Auf unserer Karte siehst du eine vereinfachte 2D-Version davon: Wörter mit ähnlicher Bedeutung liegen nah beieinander. <b>Klicke auf ein Wort!</b></p>
+    <div class="two-col">
+      <div>
+        <svg id="vecmap" viewBox="0 0 100 100" role="img" aria-label="Karte der Wortvektoren"></svg>
+        <div class="legend">
+          <span><span class="dot" style="background:#4f46e5"></span>Tiere</span>
+          <span><span class="dot" style="background:#db2777"></span>Essen</span>
+          <span><span class="dot" style="background:#0891b2"></span>Gefühle</span>
+          <span><span class="dot" style="background:#ca8a04"></span>Schule</span>
+          <span><span class="dot" style="background:#16a34a"></span>Königshaus</span>
+        </div>
+      </div>
+      <div>
+        <div id="vecinfo" class="explain">Klicke auf ein Wort, um seine <b>3 nächsten Nachbarn</b> zu finden – die Wörter, die die KI für am ähnlichsten hält.</div>
+        <button class="btn ghost vecbtn" id="vecmagic">🪄 Magie ausprobieren: <i>König − Mann + Frau = ?</i></button>
+        <div id="vecmagicout"></div>
+      </div>
+    </div>
+    <div class="explain">
+      <b>Warum liegen Hunde und Katzen nebeneinander?</b> Weil sie in ähnlichen Sätzen vorkommen („das Tier frisst…“, „er hat ein Haustier…“). Aus Milliarden Sätzen lernt das Modell, dass diese Wörter „gleich funktionieren“. Ihre Zahlenvektoren sind fast gleich – deshalb sind sie Nachbarn auf der Karte. Und: Rechenoperationen mit Vektoren ergeben Sinn, wie du oben mit <i>König − Mann + Frau</i> gesehen hast.
+    </div>
+    <details class="tips"><summary>👩‍🏫 Info für Lehrkräfte</summary>
+      Echte Embeddings haben 300–12.000 Dimensionen, nicht 2. Die Karte ist eine Vereinfachung (PCA/TSNE machen dasselbe mit echten Vektoren). Diskussionsfrage: Was könnte schiefgehen, wenn eine KI aus Texten lernt, in denen Vorurteile stecken? (Berufe-Beispiel: Wörter werden nahe bei stereotypen Berufen platziert.)
+    </details>
+  </section>
+
+  <section class="card" id="s3">
+    <h2>Station 3: Wörtlich vs. KI – der Übersetzungs-Duell</h2>
+    <p class="lead">Ein Wörterbuch übersetzt Wort für Wort. Eine KI liest den ganzen Satz und kennt Redewendungen. <b>Klicke die deutschen Wörter an</b>, um ihre wörtliche Übersetzung zu sehen – und entscheide dann: Klingt das wie gutes Englisch?</p>
+    <div class="presets" id="trpresets" style="margin-bottom:6px"></div>
+    <div class="tr-de" id="trde"></div>
+    <div class="tr-words" id="trwords"></div>
+    <div class="tr-cols">
+      <div class="trbox lit"><h3>📖 Wörterbuch (Wort für Wort)</h3><p id="trlit">…</p></div>
+      <div class="trbox ai"><h3>🤖 KI-Übersetzung <span class="hidden" id="traihint">(noch versteckt!)</span></h3><p id="trai">Drücke auf den Button, um die KI-Übersetzung zu vergleichen.</p><p class="why" id="trwhy"></p></div>
+    </div>
+    <div style="margin-top:14px"><button class="btn green" id="traibtn">🤖 KI-Übersetzung zeigen</button> <button class="btn ghost" id="trreset">↺ Neue Runde</button></div>
+    <div class="explain">
+      <b>Warum kann die KI das besser?</b> Sie hat nie nur einzelne Wörter gelernt, sondern ganze Sätze und ihren Zusammenhang (Kontext). Sie erkennt, dass „den Kopf zerbrechen“ keine Anweisung für eine Säge ist, sondern eine Redewendung. Genau das macht moderne Übersetzer wie DeepL oder Google Translate so gut – sie sind neuronale Netze, die auf Wort-Vektoren aus Station 2 aufbauen.
+    </div>
+    <details class="tips"><summary>👩‍🏫 Info für Lehrkräfte</summary>
+      Ablaufvorschlag: Erst lässt die Klasse die wörtliche Übersetzung vorlesen (kommt meist zum Lachen), dann raten lassen, was es wirklich heißt, erst danach die KI-Version aufdecken. Ergänzung: Schüler:innen eigene deutsche Redewendungen sammeln und vorhersagen, wie ein Wörterbuch sie ruinieren würde.
+    </details>
+  </section>
+
+  <section class="card" id="s4">
+    <h2>Station 4: Das große Sprach-KI-Quiz</h2>
+    <p class="lead">Acht Fragen zu allen Stationen. Für jede richtige Antwort gibt es einen Punkt – schaffst du 8/8?</p>
+    <div id="quizarea">
+      <div class="qmeta"><span id="qcount">Frage 1 von 8</span><span id="qscore">Punkte: 0</span></div>
+      <div class="qbar"><div id="qbar"></div></div>
+      <div class="qq" id="qq"></div>
+      <div class="opts" id="qopts"></div>
+      <div class="qfeed" id="qfeed"></div>
+      <div style="margin-top:16px" id="qnextwrap"><button class="btn hidden" id="qnext">Weiter ▶</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>Erstellt für den Kurs „Wie Computer Sprachen verstehen“ · Funktioniert komplett offline im Browser</footer>
+
+<script>
+"use strict";
+
+/* ---------- Fortschritt & Navigation ---------- */
+var done = {s1:false, s2:false, s3:false, s4:false};
+try { var saved = localStorage.getItem("sprachki_done"); if (saved) done = JSON.parse(saved); } catch(e) {}
+
+function saveDone(){ try { localStorage.setItem("sprachki_done", JSON.stringify(done)); } catch(e) {} }
+function refreshProgress(){
+  var n = 0, names = ["s1","s2","s3","s4"];
+  for (var i=0;i<names.length;i++) if (done[names[i]]) n++;
+  document.getElementById("pbar").style.width = (n/4*100) + "%";
+  document.getElementById("pnum").textContent = n + " / 4";
+  var chips = {s1:"chip1", s2:"chip2", s3:"chip3", s4:"chip4"};
+  for (var k in chips) document.getElementById(chips[k]).classList.toggle("done", done[k]);
+}
+function complete(sec){ if(!done[sec]){ done[sec]=true; saveDone(); refreshProgress(); } }
+
+var buttons = document.querySelectorAll("nav button");
+for (var bi=0; bi<buttons.length; bi++){
+  buttons[bi].addEventListener("click", function(){
+    for (var j=0;j<buttons.length;j++) buttons[j].classList.remove("active");
+    this.classList.add("active");
+    var secs = document.querySelectorAll("section.card");
+    for (var j=0;j<secs.length;j++) secs[j].classList.remove("active");
+    document.getElementById(this.dataset.sec).classList.add("active");
+  });
+}
+
+/* ---------- Station 1: Tokenizer ---------- */
+var COMPOUNDS = {
+  "donaudampfschifffahrt": ["Donau","dampf","schiff","fahrt"],
+  "donaudampfschifffahrtsgesellschaft": ["Donau","dampf","schiff","fahrts","ge","sell","schaft"],
+  "fußballweltmeisterschaft": ["Fuß","ball","welt","meister","schaft"],
+  "fußballweltmeisterschaftssieger": ["Fuß","ball","welt","meister","schafts","sieger"],
+  "kindergarten": ["Kinder","garten"],
+  "regenschirm": ["Regen","schirm"],
+  "sprachverstand": ["Sprach","ver","stand"],
+  "briefmarkensammlung": ["Brief","marken","sammlung"],
+  "speisekarte": ["Speise","karte"]
+};
+function splitLong(w){
+  var lower = w.toLowerCase();
+  if (COMPOUNDS[lower]) return COMPOUNDS[lower];
+  var parts = [], rest = w;
+  while (rest.length > 5){
+    var cut = Math.min(5, rest.length - 2);
+    parts.push(rest.slice(0, cut)); rest = rest.slice(cut);
+  }
+  if (rest) parts.push(rest);
+  return parts;
+}
+function tokenId(t){
+  var h = 7;
+  for (var i=0;i<t.length;i++) h = (h*31 + t.charCodeAt(i)) % 98989;
+  return 1000 + h;
+}
+function tokenize(text){
+  var raw = text.match(/[\p{L}\p{N}]+|[^\s\p{L}\p{N}]+/gu) || [];
+  var out = [];
+  for (var i=0;i<raw.length;i++){
+    var w = raw[i];
+    if (/^[\p{L}]+$/u.test(w) && w.length > 8) {
+      var parts = splitLong(w);
+      for (var p=0;p<parts.length;p++) out.push({t:parts[p], split:true});
+    } else {
+      out.push({t:w, split:false});
+    }
+  }
+  return out;
+}
+document.getElementById("tokbtn").addEventListener("click", function(){
+  var text = document.getElementById("tokinput").value.trim();
+  var out = document.getElementById("tokout");
+  out.innerHTML = "";
+  if (!text){ document.getElementById("tokstats").textContent = "Tippe zuerst etwas ein!"; return; }
+  var toks = tokenize(text);
+  for (var i=0;i<toks.length;i++){
+    var cls = /^[\p{L}\p{N}]+$/u.test(toks[i].t) ? "w" : "p";
+    if (toks[i].split) cls = "n";
+    var d = document.createElement("span");
+    d.className = "tok " + cls;
+    d.textContent = toks[i].t;
+    var id = document.createElement("small");
+    id.textContent = "ID " + tokenId(toks[i].t.toLowerCase());
+    d.appendChild(id);
+    out.appendChild(d);
+  }
+  var words = toks.filter(function(x){ return /^[\p{L}\p{N}]+$/u.test(x.t); }).length;
+  var chars = toks.reduce(function(a,x){ return a + x.t.length; }, 0);
+  document.getElementById("tokstats").innerHTML =
+    "<b>" + toks.length + "</b> Tokens insgesamt (" + words + " Wort-Tokens, " + (toks.length-words) + " Satzzeichen) · " +
+    "durchschnittlich <b>" + (chars/toks.length).toFixed(1) + "</b> Zeichen pro Token";
+  complete("s1");
+});
+var presetBtns = document.querySelectorAll("#s1 .presets button");
+for (var pi=0; pi<presetBtns.length; pi++){
+  presetBtns[pi].addEventListener("click", function(){
+    document.getElementById("tokinput").value = this.dataset.t;
+    document.getElementById("tokbtn").click();
+  });
+}
+
+/* ---------- Station 2: Wort-Vektoren ---------- */
+var WORDS = [
+  {w:"Hund", x:14, y:70, c:"Tiere"}, {w:"Katze", x:19, y:75, c:"Tiere"},
+  {w:"Pferd", x:11, y:63, c:"Tiere"}, {w:"Maus", x:21, y:66, c:"Tiere"},
+  {w:"Vogel", x:26, y:79, c:"Tiere"},
+  {w:"Pizza", x:70, y:82, c:"Essen"}, {w:"Brot", x:64, y:87, c:"Essen"},
+  {w:"Käse", x:68, y:76, c:"Essen"}, {w:"Apfel", x:59, y:84, c:"Essen"},
+  {w:"Kuchen", x:75, y:88, c:"Essen"},
+  {w:"glücklich", x:80, y:30, c:"Gefühle"}, {w:"froh", x:84, y:35, c:"Gefühle"},
+  {w:"traurig", x:77, y:19, c:"Gefühle"}, {w:"wütend", x:71, y:15, c:"Gefühle"},
+  {w:"müde", x:87, y:23, c:"Gefühle"},
+  {w:"Schule", x:30, y:30, c:"Schule"}, {w:"Lehrer", x:35, y:37, c:"Schule"},
+  {w:"Schüler", x:27, y:23, c:"Schule"}, {w:"Hausaufgaben", x:22, y:16, c:"Schule"},
+  {w:"Klasse", x:37, y:27, c:"Schule"},
+  {w:"König", x:50, y:42, c:"Königshaus"}, {w:"Königin", x:56, y:50, c:"Königshaus"},
+  {w:"Mann", x:40, y:50, c:"Königshaus"}, {w:"Frau", x:46, y:58, c:"Königshaus"}
+];
+var COLORS = {Tiere:"#4f46e5", Essen:"#db2777", Gefühle:"#0891b2", Schule:"#ca8a04", Königshaus:"#16a34a"};
+var svgNS = "http://www.w3.org/2000/svg";
+function dist(a,b){ var dx=a.x-b.x, dy=a.y-b.y; return Math.sqrt(dx*dx+dy*dy); }
+function neighbors(word, k){
+  var list = [];
+  for (var i=0;i<WORDS.length;i++){
+    if (WORDS[i].w === word.w) continue;
+    list.push({w:WORDS[i], d:dist(word, WORDS[i])});
+  }
+  list.sort(function(a,b){ return a.d - b.d; });
+  return list.slice(0, k);
+}
+var gLines, gDots;
+function buildMap(){
+  var svg = document.getElementById("vecmap");
+  svg.innerHTML = "";
+  gLines = document.createElementNS(svgNS,"g");
+  gDots = document.createElementNS(svgNS,"g");
+  svg.appendChild(gLines); svg.appendChild(gDots);
+  for (var i=0;i<WORDS.length;i++){
+    (function(item){
+      var g = document.createElementNS(svgNS,"g");
+      g.setAttribute("style","cursor:pointer");
+      var c = document.createElementNS(svgNS,"circle");
+      c.setAttribute("cx", item.x); c.setAttribute("cy", item.y);
+      c.setAttribute("r", 1.7);
+      c.setAttribute("fill", COLORS[item.c]);
+      var t = document.createElementNS(svgNS,"text");
+      t.setAttribute("x", item.x + 3); t.setAttribute("y", item.y + 1);
+      t.setAttribute("font-size", 3.4);
+      t.setAttribute("fill", "#1e2433");
+      t.textContent = item.w;
+      g.appendChild(c); g.appendChild(t);
+      g.addEventListener("click", function(){ pickWord(item.w); });
+      gDots.appendChild(g);
+    })(WORDS[i]);
+  }
+}
+function clearLines(){ while (gLines.firstChild) gLines.removeChild(gLines.firstChild); }
+function drawLine(a,b,color){
+  var l = document.createElementNS(svgNS,"line");
+  l.setAttribute("x1",a.x); l.setAttribute("y1",a.y);
+  l.setAttribute("x2",b.x); l.setAttribute("y2",b.y);
+  l.setAttribute("stroke", color); l.setAttribute("stroke-width", 0.4);
+  l.setAttribute("stroke-dasharray", "1.5 1");
+  gLines.appendChild(l);
+}
+function pickWord(name){
+  var info = document.getElementById("vecinfo");
+  var sel = null;
+  for (var i=0;i<WORDS.length;i++) if (WORDS[i].w === name) sel = WORDS[i];
+  if (!sel) return;
+  clearLines();
+  var nb = neighbors(sel, 3), html = "<b>„" + sel.w + "“</b> – die 3 nächsten Nachbarn:<br>";
+  for (var i=0;i<nb.length;i++){
+    html += '<span class="near">' + nb[i].w.w + "</span>";
+    drawLine(sel, nb[i].w, COLORS[nb[i].w.c]);
+  }
+  html += "<br><span style='font-size:.85rem'>Die KI würde diese Wörter als ähnlich bedeuten behandeln.</span>";
+  info.innerHTML = html;
+  complete("s2");
+}
+document.getElementById("vecmagic").addEventListener("click", function(){
+  var byW = {}; for (var i=0;i<WORDS.length;i++) byW[WORDS[i].w] = WORDS[i];
+  var r = { x: byW["König"].x - byW["Mann"].x + byW["Frau"].x,
+            y: byW["König"].y - byW["Mann"].y + byW["Frau"].y };
+  var best = null, bd = 1e9;
+  for (var i=0;i<WORDS.length;i++){
+    var d = Math.sqrt((WORDS[i].x-r.x)*(WORDS[i].x-r.x) + (WORDS[i].y-r.y)*(WORDS[i].y-r.y));
+    if (d < bd){ bd = d; best = WORDS[i]; }
+  }
+  clearLines();
+  drawLine(byW["Mann"], byW["Frau"], "#7c3aed");
+  drawLine(byW["König"], {x:r.x,y:r.y,w:"",c:"Königshaus"}, "#7c3aed");
+  drawLine({x:r.x,y:r.y,w:"",c:"Königshaus"}, best, "#16a34a");
+  var out = document.getElementById("vecmagicout");
+  out.innerHTML = "<div class='explain' style='margin-top:12px'>Rechnung: <b>König − Mann + Frau</b> ergibt den Punkt (" +
+    r.x.toFixed(0) + ", " + r.y.toFixed(0) + "). Der nächste Vektor dort ist: <b>" + best.w + "</b> 🎉<br>" +
+    "<span style='font-size:.85rem'>Mit Wort-Vektoren kann man also <i>rechnen</i> – so findet die KI Beziehungen wie „männlich/weiblich“.</span></div>";
+  complete("s2");
+});
+buildMap();
+
+/* ---------- Station 3: Übersetzungs-Duell ---------- */
+var SENTENCES = [
+  { de:"Ich zerbreche mir den Kopf über die Aufgabe.",
+    words:[["Ich","I"],["zerbreche","break"],["mir","to me"],["den","the"],["Kopf","head"],["über","over"],["die","the"],["Aufgabe.","task"]],
+    note:"Idiom: „sich den Kopf zerbrechen“ heißt <i>stark nachdenken</i> – nicht den Kopf kaputt machen." },
+  { de:"Da liegt der Hund begraben.",
+    words:[["Da","There"],["liegt","lies"],["der","the"],["Hund","dog"],["begraben.","buried"]],
+    note:"Idiom: „Da liegt der Hund begraben“ = <i>daran liegt das eigentliche Problem</i>." },
+  { de:"Jetzt haben wir den Salat.",
+    words:[["Jetzt","Now"],["haben","have"],["wir","we"],["den","the"],["Salat.","salad"]],
+    note:"Idiom: „Jetzt haben wir den Salat“ = <i>jetzt ist der Schaden da / alles ist schiefgelaufen</i>." },
+  { de:"Ich habe gestern meinen guten Freund getroffen.",
+    words:[["Ich","I"],["habe","have"],["gestern","yesterday"],["meinen","my"],["guten","good"],["Freund","friend"],["getroffen","met."]],
+    note:"Kein Idiom – hier ist das Problem die <b>Wortstellung</b>: Im Deutschen steht „getroffen“ am Ende, im Englischen mitten im Satz." },
+  { de:"Es tropft aus dem Sieb sowieso.",
+    words:[["Es","It"],["tropft","drips"],["aus","from"],["dem","the"],["Sieb","sieve"],["sowieso.","anyway"]],
+    note:"Kaum übersetzbar: „Es ist exemplarisch/typisch für jemanden“ – ein Wörterbuch hat hier keine Chance." }
+];
+var curSent = 0, aiRevealed = false;
+function renderSentence(){
+  var s = SENTENCES[curSent];
+  document.getElementById("trde").textContent = "🇩🇪 " + s.de;
+  var wrap = document.getElementById("trwords");
+  wrap.innerHTML = "";
+  for (var i=0;i<s.words.length;i++){
+    (function(pair){
+      var b = document.createElement("button");
+      b.className = "wchip";
+      b.innerHTML = pair[0] + '<span class="lit"></span>';
+      b.addEventListener("click", function(){
+        this.classList.toggle("open");
+        this.querySelector(".lit").textContent = this.classList.contains("open") ? pair[1] : "";
+        var allOpen = wrap.querySelectorAll(".wchip.open").length === s.words.length;
+        if (allOpen){
+          var lit = s.words.map(function(p){ return p[1]; }).join(" ");
+          document.getElementById("trlit").textContent = lit;
+        }
+      });
+      wrap.appendChild(b);
+    })(s.words[i]);
+  }
+  document.getElementById("trlit").textContent = "(Klicke oben alle Wörter an, um die wörtliche Übersetzung Stück für Stück zusammenzubauen!)";
+  document.getElementById("trai").textContent = "Noch versteckt – erst raten, was wohl richtig heißt!";
+  document.getElementById("trwhy").textContent = "";
+  document.getElementById("trwhy").style.display = "none";
+  document.getElementById("traihint").classList.remove("hidden");
+  document.getElementById("traibtn").disabled = false;
+  aiRevealed = false;
+}
+var trPresetWrap = document.getElementById("trpresets");
+for (var si=0; si<SENTENCES.length; si++){
+  (function(idx){
+    var b = document.createElement("button");
+    b.textContent = "Satz " + (idx+1);
+    if (idx === 0) b.classList.add("active");
+    b.addEventListener("click", function(){
+      curSent = idx;
+      var bs = trPresetWrap.querySelectorAll("button");
+      for (var j=0;j<bs.length;j++) bs[j].classList.remove("active");
+      b.classList.add("active");
+      renderSentence();
+    });
+    trPresetWrap.appendChild(b);
+  })(si);
+}
+document.getElementById("traibtn").addEventListener("click", function(){
+  var s = SENTENCES[curSent];
+  var aiTexts = [
+    "I'm racking my brains over the task.",
+    "That's where the real problem lies.",
+    "Now we're in trouble.",
+    "I met my good friend yesterday.",
+    "That's just typical of them."
+  ];
+  document.getElementById("trai").textContent = aiTexts[curSent];
+  document.getElementById("trwhy").innerHTML = "<b>Warum?</b> " + s.note;
+  document.getElementById("trwhy").style.display = "block";
+  document.getElementById("traihint").classList.add("hidden");
+  this.disabled = true;
+  aiRevealed = true;
+  complete("s3");
+});
+document.getElementById("trreset").addEventListener("click", renderSentence);
+renderSentence();
+
+/* ---------- Station 4: Quiz ---------- */
+var QUIZ = [
+  { q:"In welcher Form bearbeitet ein Computer einen Satz am Anfang?",
+    o:["Als Tonsignale","Als Tokens mit Nummern (IDs)","Als komplette Sätze","Als Bilder der Buchstaben"], c:1,
+    e:"Erst kommt die Tokenisierung: Der Text wird in kleine Stücke zerlegt und jedes Stück bekommt eine Zahlen-ID." },
+  { q:"Warum wird das Wort „Donaudampfschifffahrt“ in viele Tokens zerlegt?",
+    o:["Weil es zu schwer zu schreiben ist","Weil es ein Eigenname ist","Weil unbekannte lange Wörter in bekannte Bausteine geschnitten werden","Weil Tokenizer keine Substantive mögen"], c:2,
+    e:"Der Tokenizer kennt Bausteine wie „Donau“, „dampf“, „schiff“, „fahrt“ – aus denen setzt er das lange Wort wieder zusammen." },
+  { q:"Was ist ein Wort-Vektor (Embedding)?",
+    o:["Ein langer Satz über das Wort","Eine Liste von Zahlen, die die Bedeutung beschreibt","Ein Bild des Wortes","Die Übersetzung des Wortes"], c:1,
+    e:"Jedes Token wird in eine Zahlenliste umgewandelt. Wörter mit ähnlicher Bedeutung bekommen ähnliche Zahlen." },
+  { q:"Warum liegen „Hund“ und „Katze“ auf der Wortkarte nah beieinander?",
+    o:["Weil beide vier Buchstaben haben","Weil sie oft in ähnlichen Sätzen vorkommen","Weil beide Tiere im Zoo leben","Zufall"], c:1,
+    e:"Aus Milliarden Sätzen lernt das Modell, in welchen Umgebungen (Kontexten) Wörter auftauchen. Ähnlicher Kontext = benachbarte Vektoren." },
+  { q:"Was ist das Hauptproblem beim wörtlichen (Wort-für-Wort-)Übersetzen?",
+    o:["Es ist zu langsam","Redewendungen und Wortstellung werden falsch übersetzt","Fremdwörter fehlen im Wörterbuch","Es funktioniert gar nicht"], c:1,
+    e:"Ein Wörterbuch kennt den Zusammenhang nicht: „den Kopf zerbrechen“ wird zur Absurdität. Auch die deutsche Satzstellung mit dem Verb am Ende passt nicht ins Englische." },
+  { q:"Was bedeutet die Redewendung „Jetzt haben wir den Salat!“?",
+    o:["Es gibt Essen","Jetzt ist etwas schiefgelaufen / der Schaden ist da","Wir sind im Garten","Wir haben gewonnen"], c:1,
+    e:"Genau solche Bedeutungen kann nur verstehen, wer ganze Sätze im Kontext liest – wie eine KI." },
+  { q:"Wie lernt ein KI-Übersetzer (neuronales Netz)?",
+    o:["Es lernt alle Wörterbücher auswendig","Es erkennt Muster aus riesigen Mengen von Texten","Es fragt Übersetzer per E-Mail","Es übersetzt nur Wörter, die es kennt"], c:1,
+    e:"Das Modell sieht Millionen echte Übersetzungen und Sätze und passt dabei schrittweise seine internen Zahlen (Gewichte) an, bis Vorhersagen stimmen." },
+  { q:"Was macht moderne KI-Übersetzer so viel besser als alte Wörterbuch-Programme?",
+    o:["Sie sind schneller beim Nachschlagen","Sie beachten den ganzen Satz (Kontext) und gelernte Muster","Sie haben mehr Farben im Interface","Sie verwenden nur englische Wörter"], c:1,
+    e:"Kontext + Muster aus Trainingsdaten: Die KI versteht Redewendungen, Satzbau und Bedeutung als Ganzes." }
+];
+var qIdx = 0, qScore = 0, qAnswered = false;
+function renderQuiz(){
+  qAnswered = false;
+  var q = QUIZ[qIdx];
+  document.getElementById("qcount").textContent = "Frage " + (qIdx+1) + " von " + QUIZ.length;
+  document.getElementById("qscore").textContent = "Punkte: " + qScore;
+  document.getElementById("qbar").style.width = (qIdx/QUIZ.length*100) + "%";
+  document.getElementById("qq").textContent = q.q;
+  document.getElementById("qfeed").className = "qfeed";
+  document.getElementById("qfeed").innerHTML = "";
+  document.getElementById("qnext").classList.add("hidden");
+  var wrap = document.getElementById("qopts");
+  wrap.innerHTML = "";
+  for (var i=0;i<q.o.length;i++){
+    (function(idx){
+      var b = document.createElement("button");
+      b.textContent = q.o[idx];
+      b.addEventListener("click", function(){
+        if (qAnswered) return;
+        qAnswered = true;
+        var feed = document.getElementById("qfeed");
+        var buttonsHere = wrap.querySelectorAll("button");
+        for (var j=0;j<buttonsHere.length;j++){
+          buttonsHere[j].disabled = true;
+          if (j === q.c) buttonsHere[j].classList.add("correct");
+        }
+        if (idx === q.c){
+          qScore++;
+          feed.className = "qfeed ok";
+          feed.innerHTML = "✅ <b>Richtig!</b> " + q.e;
+        } else {
+          this.classList.add("wrong");
+          feed.className = "qfeed bad";
+          feed.innerHTML = "❌ <b>Leider falsch.</b> " + q.e;
+        }
+        document.getElementById("qscore").textContent = "Punkte: " + qScore;
+        document.getElementById("qnext").classList.remove("hidden");
+        document.getElementById("qnext").textContent = (qIdx === QUIZ.length-1) ? "Ergebnis ansehen 🏁" : "Weiter ▶";
+      });
+      wrap.appendChild(b);
+    })(q.o[i]);
+  }
+}
+document.getElementById("qnext").addEventListener("click", function(){
+  if (qIdx < QUIZ.length - 1){
+    qIdx++;
+    renderQuiz();
+  } else {
+    var pct = Math.round(qScore / QUIZ.length * 100);
+    var msg = pct === 100 ? "Perfekt! Du bist ein Sprach-KI-Experte! 🏆"
+            : pct >= 75 ? "Sehr gut! Du hast die wichtigsten Ideen verstanden. 🎉"
+            : pct >= 50 ? "Gut gemacht – schau dir Station 2 oder 3 noch einmal an. 👍"
+            : "Kein Problem – arbeite die Stationen noch einmal durch und versuche es erneut! 💪";
+    var area = document.getElementById("quizarea");
+    area.innerHTML = '<div class="qresult"><div class="big">' + qScore + " / " + QUIZ.length + "</div>" +
+      "<p style='margin-top:8px'>" + msg + "</p>" +
+      '<p style="margin-top:18px"><button class="btn" id="qrestart">🔄 Quiz neu starten</button></p></div>';
+    document.getElementById("qbar").style.width = "100%";
+    complete("s4");
+    document.getElementById("qrestart").addEventListener("click", function(){
+      qIdx = 0; qScore = 0;
+      location.hash = "";
+      window.quizRestart();
+    });
+  }
+});
+window.quizRestart = function(){
+  var area = document.getElementById("quizarea");
+  area.innerHTML = '<div class="qmeta"><span id="qcount"></span><span id="qscore"></span></div>' +
+    '<div class="qbar"><div id="qbar"></div></div><div class="qq" id="qq"></div>' +
+    '<div class="opts" id="qopts"></div><div class="qfeed" id="qfeed"></div>' +
+    '<div style="margin-top:16px" id="qnextwrap"><button class="btn hidden" id="qnext"></button></div>';
+  var nx = document.getElementById("qnext");
+  nx.classList.add("hidden");
+  nx.addEventListener("click", function(){ /* re-bound below */ });
+  rebindQuizNext();
+  renderQuiz();
+};
+function rebindQuizNext(){
+  var nx = document.getElementById("qnext");
+  var clone = nx.cloneNode(true);
+  nx.parentNode.replaceChild(clone, nx);
+  clone.addEventListener("click", function(){
+    if (qIdx < QUIZ.length - 1){
+      qIdx++;
+      renderQuiz();
+    } else {
+      var pct = Math.round(qScore / QUIZ.length * 100);
+      var msg = pct === 100 ? "Perfekt! Du bist ein Sprach-KI-Experte! 🏆"
+              : pct >= 75 ? "Sehr gut! Du hast die wichtigsten Ideen verstanden. 🎉"
+              : pct >= 50 ? "Gut gemacht – schau dir Station 2 oder 3 noch einmal an. 👍"
+              : "Kein Problem – arbeite die Stationen noch einmal durch und versuche es erneut! 💪";
+      var area = document.getElementById("quizarea");
+      area.innerHTML = '<div class="qresult"><div class="big">' + qScore + " / " + QUIZ.length + "</div>" +
+        "<p style='margin-top:8px'>" + msg + "</p>" +
+        '<p style="margin-top:18px"><button class="btn" id="qrestart">🔄 Quiz neu starten</button></p></div>';
+      document.getElementById("qbar").style.width = "100%";
+      complete("s4");
+      document.getElementById("qrestart").addEventListener("click", function(){
+        qIdx = 0; qScore = 0;
+        window.quizRestart();
+      });
+    }
+  });
+}
+renderQuiz();
+refreshProgress();
+</script>
+</body>
+</html>
