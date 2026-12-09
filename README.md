@@ -1,16 +1,25 @@
 # Sprach-KI Entdeckerlab
 
-Interaktives Dashboard für den Kurs **„Wie Computer, Übersetzungsprogramme und KI Sprachen verstehen und übersetzen"** (Sekundarstufe I).
+Interaktives Kurs-Dashboard: **„Wie verstehen Computer, Übersetzungsprogramme und KI unsere Sprache?"** — für die Sekundarstufe I, komplett auf Deutsch, ohne Abhängigkeiten.
 
 ## Starten
 
-Einfach `index.html` im Browser öffnen — keine Installation, kein Server, funktioniert komplett offline.
+- **Online:** [https://ottootti24.github.io/Sprach-KI-Kurs/](https://ottootti24.github.io/Sprach-KI-Kurs/)
+- **Offline:** `index.html` herunterladen und im Browser öffnen — kein Server, keine Installation nötig.
 
-## Die vier Stationen
+## Die 8 Stationen
 
-1. **Tokenisierung** – Text wird live in Tokens mit IDs zerlegt (inkl. Subword-Zerlegung langer Wörter wie *Donaudampfschifffahrt*)
-2. **Wort-Vektoren** – interaktive 2D-Wortkarte: ähnliche Wörter liegen nah beieinander; inkl. Vektorarithmetik-Demo (König − Mann + Frau = Königin)
-3. **Übersetzungs-Duell** – wörtliche Wörterbuch-Übersetzung vs. KI-Übersetzung bei Redewendungen und Wortstellung
-4. **Quiz** – 8 Fragen mit Feedback und Auswertung
+| # | Station | Inhalt |
+|---|---------|--------|
+| 1 | **Tokens** | Live-Tokenizer in 3 Modi (Wörter / Zeichen / Bausteine) + Token-Tippspiel |
+| 2 | **Wort-Karte** | Interaktive 2D-Wortvektoren-Karte (47 Wörter), Vektor-Arithmetik (König−Mann+Frau, Berlin−Deutschland+Frankreich), „Finde den Außenseiter"-Spiel |
+| 3 | **Nächstes Wort** | Das Kernprinzip von Sprach-KIs: nächste-Wort-Vorhersage mit Wahrscheinlichkeits-Balken |
+| 4 | **Generator** | Simulierter Token-für-Token-Textgenerator mit Temperatur-Regler (nüchtern ↔ kreativ) |
+| 5 | **Übersetzung** | Wörterbuch gegen KI bei 8 Sätzen: wörtliche Übersetzung zusammenklicken, Bedeutung raten, KI-Version aufdecken |
+| 6 | **Zeitreise** | 70 Jahre Maschinenübersetzung als klickbare Timeline (Georgetown 1954 bis LLMs heute) inkl. legendärer Übersetzungs-Pannen |
+| 7 | **Grenzen** | Halluzinations-Detektiv-Spiel + Bias-Diskussionsimpulse |
+| 8 | **Quiz** | 16 Fragen mit Sofort-Feedback und Bestleistung |
 
-Der Fortschritt wird pro Station angezeigt und lokal im Browser gespeichert. Jede Station enthält Aufklapp-Notizen für Lehrkräfte.
+Dazu: **Entdecker-Punkte** (max. 430), Fortschritts-Chips, Konfetti bei abgeschlossenen Stationen, **Entdecker-Urkunde** zum Ausdrucken (alle 8 Stationen), **Glossar** mit 12 Fachbegriffen, Dunkel-Modus sowie pro Station Aufklapp-Notizen für Lehrkräfte.
+
+Der Fortschritt wird lokal im Browser (localStorage) gespeichert. Alle Inhalte laufen offline, es werden keine Daten gesendet.
