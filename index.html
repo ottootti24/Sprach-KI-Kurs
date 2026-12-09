@@ -24,6 +24,10 @@ header{background:linear-gradient(120deg,#4f46e5,#7c3aed 60%,#db2777);color:#fff
 header h1{font-size:1.75rem;margin-bottom:4px}
 header p{opacity:.92;max-width:760px}
 #darkbtn{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.18);border:none;color:#fff;font-size:1.1rem;border-radius:10px;padding:8px 12px;cursor:pointer}
+#soundbtn{position:absolute;top:16px;right:64px;background:rgba(255,255,255,.18);border:none;color:#fff;font-size:1.1rem;border-radius:10px;padding:8px 12px;cursor:pointer}
+.rankchip{background:var(--chip4);border-radius:99px;padding:4px 14px;font-weight:700;white-space:nowrap}
+#qtimerfill{height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1s linear}
+#qtimerwrap{margin-top:6px}
 .progress{margin-top:14px;background:rgba(255,255,255,.18);border-radius:99px;padding:6px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .progress .bar{flex:1;min-width:160px;height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
 .progress .bar div{height:100%;width:0%;background:#fff;border-radius:99px;transition:width .5s}
@@ -204,12 +208,14 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <div class="wrap">
     <h1>🧠 Sprach-KI Entdeckerlab</h1>
     <p>Neun Stationen zum Entdecken: Wie verstehen Computer, Übersetzungsprogramme und KI unsere Sprache – und warum übersetzen sie manchmal so herrlich schief? Sammle <b>Entdecker-Punkte</b> und hol dir am Ende deine Urkunde!</p>
+    <button id="soundbtn" title="Ton an/aus">🔊</button>
     <button id="darkbtn" title="Dunkel-Modus umschalten">🌙</button>
     <div class="progress">
       <span style="font-weight:600">Stationen</span>
       <div class="bar"><div id="pbar"></div></div>
       <span id="pnum" style="font-weight:700">0 / 9</span>
       <span style="font-weight:700;white-space:nowrap">⭐ <span id="pts">0</span> / 470 Punkte</span>
+      <span id="rank" class="rankchip">🥚 KI-Frischling</span>
     </div>
     <div class="progress" style="background:transparent;padding:6px 0 0">
       <span class="modchip" id="c1">1 Tokens</span><span class="modchip" id="c2">2 Wort-Karte</span><span class="modchip" id="c3">3 Nächstes Wort</span><span class="modchip" id="c4">4 Generator</span><span class="modchip" id="c5">5 Übersetzung</span><span class="modchip" id="c6">6 Zeitreise</span><span class="modchip" id="c7">7 Grenzen</span><span class="modchip" id="c8">8 Quiz</span><span class="modchip" id="c9">9 Neuralese</span>
@@ -428,6 +434,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <section class="card" id="s8">
     <h2>Station 8: Das große Sprach-KI-Quiz</h2>
     <p class="lead">16 Fragen aus allen Stationen, <b>5 Entdecker-Punkte pro richtiger Antwort</b>. Schaffst du 80/80?</p>
+    <div style="margin-bottom:12px"><button class="btn ghost small" id="qblitz">⚡ Blitz-Modus: AUS</button> <span style="font-size:.85rem;color:var(--muted)">Nur für Mutige: 15 Sekunden pro Frage!</span></div>
     <div class="quizbox" id="quizarea">
       <div class="qmeta"><span id="qcount">Frage 1 von 16</span><span id="qscore">Punkte: 0</span></div>
       <div class="qbar"><div id="qbar"></div></div>
@@ -533,8 +540,8 @@ function persist(){
 }
 var MAXPTS = 470;
 function totalPts(){ var t = 0; for (var k in awards) t += awards[k]; return t; }
-function award(key, pts){ if (awards[key]) return; awards[key] = pts; persist(); refreshHUD(); }
-function complete(sec){ if (!done[sec]) { done[sec] = true; persist(); refreshHUD(); confetti(); } }
+function award(key, pts){ if (awards[key]) return; awards[key] = pts; persist(); sOk(); refreshHUD(); }
+function complete(sec){ if (!done[sec]) { done[sec] = true; persist(); refreshHUD(); confetti(); sLevel(); } }
 
 function refreshHUD(){
   var names = ["s1","s2","s3","s4","s5","s6","s7","s8","s9"], n = 0;
@@ -547,6 +554,11 @@ function refreshHUD(){
   document.getElementById("urklock").classList.toggle("hidden", unlocked);
   document.getElementById("urkform").classList.toggle("hidden", !unlocked);
   document.getElementById("urkprog").textContent = n + " / 9 Stationen · " + totalPts() + " / " + MAXPTS + " Punkte";
+  var rk = rankName(totalPts());
+  document.getElementById("rank").textContent = rk;
+  if (lastRank && rk !== lastRank){ confetti(); sLevel(); }
+  lastRank = rk;
+  try { localStorage.setItem(LSK + "rank", rk); } catch(e) {}
   if (unlocked) fillCert();
 }
 function fillCert(){
@@ -577,6 +589,7 @@ function confetti(){
 var navBtns = document.querySelectorAll("nav button");
 for (var ni = 0; ni < navBtns.length; ni++){
   navBtns[ni].addEventListener("click", function(){
+    sClick();
     for (var j = 0; j < navBtns.length; j++) navBtns[j].classList.remove("active");
     this.classList.add("active");
     var secs = document.querySelectorAll("section.card");
@@ -588,6 +601,57 @@ var darkbtn = document.getElementById("darkbtn");
 function setDark(on){ document.body.classList.toggle("dark", on); darkbtn.textContent = on ? "☀️" : "🌙"; }
 darkbtn.addEventListener("click", function(){ dark = !dark; try { localStorage.setItem(LSK+"dark", dark ? "1" : "0"); } catch(e) {} setDark(dark); });
 setDark(dark);
+
+/* ---------- Sound-Engine (Web Audio, ganz ohne Dateien) ---------- */
+var AC = null;
+var soundOn = true;
+try { soundOn = localStorage.getItem(LSK + "sound") !== "0"; } catch(e) {}
+function actx(){
+  if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { AC = null; } }
+  if (AC && AC.state === "suspended"){ try { AC.resume(); } catch(e) {} }
+  return AC;
+}
+function tone(freq, dur, type, vol, when){
+  if (!soundOn) return;
+  var ctx = actx(); if (!ctx) return;
+  var o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type || "sine";
+  o.frequency.value = freq;
+  o.connect(g); g.connect(ctx.destination);
+  var t = ctx.currentTime + (when || 0);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.07, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+function sClick(){ tone(620, 0.05, "square", 0.03); }
+function sOk(){ tone(523, 0.09, "sine", 0.06); tone(659, 0.09, "sine", 0.06, 0.08); tone(784, 0.16, "sine", 0.06, 0.16); }
+function sBad(){ tone(233, 0.16, "sawtooth", 0.045); tone(174, 0.24, "sawtooth", 0.045, 0.1); }
+function sLevel(){ var f = [523, 659, 784, 1047]; for (var i = 0; i < f.length; i++) tone(f[i], 0.13, "triangle", 0.055, i * 0.09); }
+function sModem(glyphs, base){
+  var b = base || 0, seq = [];
+  for (var i = 0; i < glyphs.length; i++){
+    var c = glyphs.charCodeAt(i);
+    if (c > 47) seq.push(320 + (c % 22) * 62);
+  }
+  for (var j = 0; j < Math.min(seq.length, 14); j++) tone(seq[j], 0.065, "square", 0.04, b + j * 0.075);
+}
+var soundbtn = document.getElementById("soundbtn");
+function setSound(on){ soundOn = on; soundbtn.textContent = on ? "🔊" : "🔇"; try { localStorage.setItem(LSK + "sound", on ? "1" : "0"); } catch(e) {} }
+soundbtn.addEventListener("click", function(){ setSound(!soundOn); sClick(); });
+setSound(soundOn);
+
+/* ---------- Rang-System ---------- */
+function rankName(p){
+  if (p >= 400) return "🧠 Neuralese-Agent";
+  if (p >= 320) return "🛡️ Aufsichts-Detektiv";
+  if (p >= 210) return "⚡ Wahrscheinlichkeits-Meister";
+  if (p >= 120) return "🗺️ Wort-Kartograf";
+  if (p >= 50) return "🔍 Tokenspäher";
+  return "🥚 KI-Frischling";
+}
+var lastRank = "";
+try { lastRank = localStorage.getItem(LSK + "rank") || ""; } catch(e) {}
 
 /* ---------- Station 1: Tokenisierung ---------- */
 var COMPOUNDS = {
@@ -1380,12 +1444,21 @@ var QUIZ = [
   {q:"Was macht KI-Agenten-Netze so schwer zu überwachen?", o:["Agenten sind zu langsam","Kommunikation und Nachdenken können vollständig im Inneren (als Vektoren) stattfinden","Agenten nutzen nur Papier","Es gibt keine Agenten"], c:1,
    e:"Sind Botschaften Vektoren statt Wörter, können Menschen nicht mehr mitlesen – genau das beschreibt das Neuralese-Szenario (Station 9)."}
 ];
-var qIdx = 0, qScore = 0;
+var qIdx = 0, qScore = 0, blitzOn = false, blitzTimer = null, blitzLeft = 0;
+function clearBlitz(){ if (blitzTimer){ clearInterval(blitzTimer); blitzTimer = null; } }
+document.getElementById("qblitz").addEventListener("click", function(){
+  blitzOn = !blitzOn;
+  this.textContent = blitzOn ? "⚡ Blitz-Modus: AN" : "⚡ Blitz-Modus: AUS";
+  this.classList.toggle("green", blitzOn);
+  sClick();
+  buildQuiz();
+});
 function buildQuiz(){
   qIdx = 0; qScore = 0;
+  clearBlitz();
   var area = document.getElementById("quizarea");
-  area.innerHTML = '<div class="qmeta"><span id="qcount"></span><span id="qscore"></span></div>' +
-    '<div class="qbar"><div id="qbar"></div></div><div class="qq" id="qq"></div>' +
+  area.innerHTML = '<div class="qmeta"><span id="qcount"></span><span id="qtimertxt"></span><span id="qscore"></span></div>' +
+    '<div class="qbar"><div id="qbar"></div></div><div class="qbar" id="qtimerwrap" style="display:none"><div id="qtimerfill"></div></div><div class="qq" id="qq"></div>' +
     '<div class="qopts" id="qopts"></div><div class="qfeed" id="qfeed"></div>' +
     '<div style="margin-top:16px"><button class="btn hidden" id="qnext"></button></div>';
   renderQuiz();
@@ -1411,6 +1484,8 @@ function renderQuiz(){
       b.addEventListener("click", function(){
         if (qAnsweredFlag) return;
         qAnsweredFlag = true;
+        clearBlitz();
+        if (oi === q.c) {} else sBad();
         var btns = wrap.querySelectorAll("button");
         for (var j = 0; j < btns.length; j++){
           btns[j].disabled = true;
@@ -1434,9 +1509,47 @@ function renderQuiz(){
       wrap.appendChild(b);
     })(order[i]);
   }
+  clearBlitz();
+  var qtw = document.getElementById("qtimerwrap");
+  if (blitzOn){
+    qtw.style.display = "block";
+    var fill = document.getElementById("qtimerfill");
+    var txt = document.getElementById("qtimertxt");
+    blitzLeft = 15;
+    fill.style.width = "100%";
+    fill.style.background = "linear-gradient(90deg,var(--accent),var(--accent2))";
+    txt.textContent = "⏱ 15 s";
+    blitzTimer = setInterval(function(){
+      blitzLeft--;
+      if (blitzLeft <= 0){
+        clearBlitz();
+        txt.textContent = "⏱ 0 s";
+        var btns2 = wrap.querySelectorAll("button");
+        for (var j2 = 0; j2 < btns2.length; j2++){
+          btns2[j2].disabled = true;
+          if (order[j2] === q.c) btns2[j2].classList.add("correct");
+        }
+        var feed2 = document.getElementById("qfeed");
+        feed2.className = "qfeed bad";
+        feed2.innerHTML = "⏰ <b>Zeit abgelaufen!</b> " + q.e;
+        var nx2 = document.getElementById("qnext");
+        nx2.classList.remove("hidden");
+        nx2.textContent = (qIdx === QUIZ.length - 1) ? "Ergebnis ansehen 🏁" : "Weiter ▶";
+        return;
+      }
+      fill.style.width = (blitzLeft / 15 * 100) + "%";
+      txt.textContent = "⏱ " + blitzLeft + " s";
+      if (blitzLeft <= 5) fill.style.background = "var(--warn)";
+      if (blitzLeft <= 3) tone(880, 0.04, "square", 0.03);
+    }, 1000);
+  } else {
+    qtw.style.display = "none";
+  document.getElementById("qtimertxt").textContent = "";
+  }
 }
 var qAnsweredFlag = false;
 function quizNext(){
+  clearBlitz();
   if (qIdx < QUIZ.length - 1){
     qIdx++;
     renderQuiz();
@@ -1484,6 +1597,14 @@ document.getElementById("agstart").addEventListener("click", function(){
       m.className = "agmsg";
       m.innerHTML = '<span class="unread">[ menschlicher Beobachter: nur Rauschen erkannt 🙈 ]</span>';
       log.appendChild(m);
+      var rp = document.createElement("button");
+      rp.className = "btn ghost small";
+      rp.style.marginTop = "10px";
+      rp.textContent = "🔊 Funkverkehr als Ton anhören";
+      rp.addEventListener("click", function(){
+        for (var i = 0; i < AGMSG.length; i++) sModem(AGMSG[i].g, i * 0.8);
+      });
+      log.appendChild(rp);
       showAgQ();
       return;
     }
@@ -1492,8 +1613,9 @@ document.getElementById("agstart").addEventListener("click", function(){
     d.className = "agmsg";
     d.innerHTML = '<span class="who">' + msg.who + ":</span> <span class='glyph'>" + msg.g + "</span> <span class='unread'>&lt;unlesbar&gt;</span>";
     log.appendChild(d);
+    sModem(msg.g);
     idx++;
-  }, 800);
+  }, 900);
 });
 function showAgQ(){
   var box = document.getElementById("agq");
