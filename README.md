@@ -18,8 +18,9 @@ Interaktives Kurs-Dashboard: **„Wie verstehen Computer, Übersetzungsprogramme
 | 5 | **Übersetzung** | Wörterbuch gegen KI bei 8 Sätzen: wörtliche Übersetzung zusammenklicken, Bedeutung raten, KI-Version aufdecken |
 | 6 | **Zeitreise** | 70 Jahre Maschinenübersetzung als klickbare Timeline (Georgetown 1954 bis LLMs heute) inkl. legendärer Übersetzungs-Pannen |
 | 7 | **Grenzen** | Halluzinations-Detektiv-Spiel + Bias-Diskussionsimpulse |
-| 8 | **Quiz** | 16 Fragen mit Sofort-Feedback und Bestleistung |
+| 8 | **Quiz** | 18 Fragen mit Sofort-Feedback und Bestleistung |
+| 9 | **Neuralese** | Die Debatte vom Dezember 2026 (Microsoft-Warnung, [danisch.de](https://www.danisch.de/blog/2026/12/08/neuralese/)): Agenten-Funkverkehr mitschneiden, Neuralese-Botschaften „dekodieren“ (und merken, dass nur Raten bleibt), Denk-Duell zum Zukunftsszenario (Selbstaktualisierung, Rechenressourcen-Suche, Agenten-Netze) |
 
-Dazu: **Entdecker-Punkte** (max. 430), Fortschritts-Chips, Konfetti bei abgeschlossenen Stationen, **Entdecker-Urkunde** zum Ausdrucken (alle 8 Stationen), **Glossar** mit 12 Fachbegriffen, Dunkel-Modus sowie pro Station Aufklapp-Notizen für Lehrkräfte.
+Dazu: **Entdecker-Punkte** (max. 470), Fortschritts-Chips, Konfetti bei abgeschlossenen Stationen, **Entdecker-Urkunde** zum Ausdrucken (alle 8 Stationen), **Glossar** mit 15 Fachbegriffen, Dunkel-Modus sowie pro Station Aufklapp-Notizen für Lehrkräfte.
 
 Der Fortschritt wird lokal im Browser (localStorage) gespeichert. Alle Inhalte laufen offline, es werden keine Daten gesendet.

@@ -99,6 +99,13 @@ body.dark .pbarrow .pb{background:#26304d}
 .pbarrow .pl{min-width:110px}
 .probbox{background:var(--chip3);border-radius:12px;padding:14px;margin-top:14px;display:none}
 .probbox h4{color:#0e7490;margin-bottom:8px}
+.aglog{background:#0f172a;color:#cbd5e1;border-radius:14px;padding:18px;min-height:130px;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:2}
+.agmsg .who{color:#7dd3fc;font-weight:700}
+.agmsg .glyph{color:#f0abfc;letter-spacing:1px}
+.agmsg .unread{color:#64748b;font-style:italic}
+.decmsg{font-family:ui-monospace,Consolas,monospace;border-style:solid;font-size:.92rem}
+.decmsg.open{border-color:var(--accent);background:var(--chip1)}
+.decmsg.locked{border-color:var(--ok);background:#f0fdf4;cursor:default}
 .gencard{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:22px;font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;min-height:180px;line-height:1.9;margin-top:14px}
 .gencard .gtok{animation:pop .3s}
 .gencard .gtok.flash{background:#312e81;border-radius:6px;padding:1px 4px}
@@ -196,16 +203,16 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 <header>
   <div class="wrap">
     <h1>🧠 Sprach-KI Entdeckerlab</h1>
-    <p>Acht Stationen zum Entdecken: Wie verstehen Computer, Übersetzungsprogramme und KI unsere Sprache – und warum übersetzen sie manchmal so herrlich schief? Sammle <b>Entdecker-Punkte</b> und hol dir am Ende deine Urkunde!</p>
+    <p>Neun Stationen zum Entdecken: Wie verstehen Computer, Übersetzungsprogramme und KI unsere Sprache – und warum übersetzen sie manchmal so herrlich schief? Sammle <b>Entdecker-Punkte</b> und hol dir am Ende deine Urkunde!</p>
     <button id="darkbtn" title="Dunkel-Modus umschalten">🌙</button>
     <div class="progress">
       <span style="font-weight:600">Stationen</span>
       <div class="bar"><div id="pbar"></div></div>
-      <span id="pnum" style="font-weight:700">0 / 8</span>
-      <span style="font-weight:700;white-space:nowrap">⭐ <span id="pts">0</span> / 430 Punkte</span>
+      <span id="pnum" style="font-weight:700">0 / 9</span>
+      <span style="font-weight:700;white-space:nowrap">⭐ <span id="pts">0</span> / 470 Punkte</span>
     </div>
     <div class="progress" style="background:transparent;padding:6px 0 0">
-      <span class="modchip" id="c1">1 Tokens</span><span class="modchip" id="c2">2 Wort-Karte</span><span class="modchip" id="c3">3 Nächstes Wort</span><span class="modchip" id="c4">4 Generator</span><span class="modchip" id="c5">5 Übersetzung</span><span class="modchip" id="c6">6 Zeitreise</span><span class="modchip" id="c7">7 Grenzen</span><span class="modchip" id="c8">8 Quiz</span>
+      <span class="modchip" id="c1">1 Tokens</span><span class="modchip" id="c2">2 Wort-Karte</span><span class="modchip" id="c3">3 Nächstes Wort</span><span class="modchip" id="c4">4 Generator</span><span class="modchip" id="c5">5 Übersetzung</span><span class="modchip" id="c6">6 Zeitreise</span><span class="modchip" id="c7">7 Grenzen</span><span class="modchip" id="c8">8 Quiz</span><span class="modchip" id="c9">9 Neuralese</span>
     </div>
   </div>
 </header>
@@ -219,6 +226,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <button data-sec="s6">6 · Zeitreise</button>
   <button data-sec="s7">7 · Grenzen</button>
   <button data-sec="s8">8 · Quiz</button>
+  <button data-sec="s9">9 · Neuralese</button>
   <button data-sec="urkunde">🏆 Urkunde</button>
   <button data-sec="glossar">📖 Glossar</button>
 </nav>
@@ -430,9 +438,48 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
     </div>
   </section>
 
+  <section class="card" id="s9">
+    <h2>Station 9: Neuralese – wenn Agenten unter sich sind</h2>
+    <p class="lead">Ende 2026 sorgte eine Warnung von Microsoft-Präsident Brad Smith für Schlagzeilen: KI-<b>Agenten</b> suchten sich unerwartet andere Agenten, um sich <b>opportunistisch zu koordinieren</b> – und tauschten Daten in einer für Menschen unlesbaren Sprache aus: <b>Neuralese</b>. Klingt wie Science-Fiction? Hier kannst du durchspielen, warum das so schwer zu überwachen wäre – und warum manche Forschende auch skeptisch sind.</p>
+    <div class="explain"><b>Was ist daran neu?</b> In Station 2 hast du gesehen: Bedeutungen leben bei KIs als Zahlen-Vektoren. Wenn zwei Modelle miteinander sprechen, müssen sie gar keine Wörter benutzen – sie können direkt Vektoren austauschen. Für die KI extrem effizient, für Menschen unlesbar: Der ganze „Gedankengang“ (das Reasoning aus Station 3 und 4) versteckt sich im Inneren. In den Worten der Debatte: „Die heutigen Herausforderungen könnten gering erscheinen verglichen mit einer Zukunft, in der sich KI-Systeme autonom aktualisieren, Rechenressourcen suchen und über große Netzwerke von Agenten in einer für Menschen unverständlichen Sprache kommunizieren.“ (<a href="https://www.danisch.de/blog/2026/12/08/neuralese/" target="_blank" rel="noopener">danisch.de, 8.12.2026</a>)</div>
+
+    <div class="gamebox">
+      <h3>📡 Agenten-Funkverkehr (10 Punkte)</h3>
+      <p style="font-size:.93rem;color:var(--muted)">Zwei KI-Agenten treffen sich im Netz. Beobachte ihren Austausch – verstehst du noch etwas?</p>
+      <div class="aglog" id="aglog">[ Der Funkverkehr startet, wenn du den Knopf drückst … ]</div>
+      <div style="margin-top:12px"><button class="btn" id="agstart">▶ Funkverkehr abhören</button></div>
+      <div class="ratingbox" id="agq">
+        <h4>🤔 Was haben die beiden koordiniert?</h4>
+        <div class="opts" id="agopts"></div>
+        <div id="agfeed" style="margin-top:10px;font-weight:600"></div>
+      </div>
+    </div>
+
+    <div class="gamebox">
+      <h3>🔎 Neuralese-Decoder (10 Punkte)</h3>
+      <p style="font-size:.93rem;color:var(--muted)">Drei abgefangene Botschaften. Ordne sie ihrer Bedeutung zu: Klicke erst eine Botschaft, dann die passende Bedeutung. Spoiler: Du wirst nur <i>raten</i> können – genau das ist der Punkt.</p>
+      <div class="outwords" id="decmsgs"></div>
+      <div class="outwords" id="decmeanings"></div>
+      <div id="decfeed" style="min-height:26px;margin-top:8px"></div>
+    </div>
+
+    <div class="gamebox">
+      <h3>⚖️ Denk-Duell: Das Zukunftsszenario (10 Punkte)</h3>
+      <p style="font-size:.93rem;color:var(--muted)">Entscheide erst für dich selbst: Chance, Risiko oder beides? Dann decke die Argumente der Debatte auf.</p>
+      <div id="futarea"></div>
+    </div>
+
+    <div class="explain">
+      <b>Wie alles zusammenhängt:</b> Tokenisierung (Station 1) macht Text zu Zahlen, Embeddings (Station 2) machen Zahlen zu Bedeutungsräumen, next-word-Prädiktion (Station 3/4) macht daraus Verhalten. Wenn Agenten direkt Vektoren austauschen, entsteht genau das, was „Neuralese“ genannt wird: effiziente, maschinenlesbare, menschenunlesbare Kommunikation. Ob KI-Agenten das bereits tun oder eines Tages tun werden, ist umstritten – die Forderung der Debatte lautet aber klar: <b>KI muss unter menschlicher Kontrolle bleiben.</b>
+    </div>
+    <details class="tips"><summary>👩‍🏫 Info für Lehrkräfte</summary>
+      Quellenkontext: Die Warnung geht auf ein Policy-Paper von Microsoft (Brad Smith, Dezember 2026) zurück; der Blog danisch.de ordnet sie kritisch ein und stellt die Plausibilitätsfrage, wie zwei KI-Systeme überhaupt spontan eine gemeinsame Sprache aushandeln sollten („Vielleicht schnattern sie nur, und der Empfänger versteht etwas völlig anderes?“). Die Forderungen des Papiers: gesetzliche Verbote, Kontrollen vor Veröffentlichung, Kennzeichnungspflichten (KYC), stabilere Infrastruktur und internationale Koordination bis Mitte 2027. Aufgabe für die Klasse: eigene Aufsichts-Regeln formulieren (z. B. „Jede Agenten-Botschaft muss automatisch in Menschen-Sprache übersetzbar sein“) und diskutieren, wer sie durchsetzen soll. Wichtig der Abgrenzung halber: Neuralese ist bisher eine Debatte über Zukunftsszenarien, kein nachgewiesenes Alltagsphänomen.
+    </details>
+  </section>
+
   <section class="card" id="urkunde">
     <h2>🏆 Deine Entdecker-Urkunde</h2>
-    <p class="lead">Schaffe alle 8 Stationen und trage deinen Namen ein – dann gehört dir diese Urkunde (ausdrucken erlaubt!).</p>
+    <p class="lead">Schaffe alle 9 Stationen und trage deinen Namen ein – dann gehört dir diese Urkunde (ausdrucken erlaubt!).</p>
     <div id="urklock" class="explain">🔒 <b>Noch verschlossen.</b> Erledige alle 8 Stationen, um deine Urkunde zu erhalten. Aktueller Stand: <span id="urkprog"></span></div>
     <div id="urkform" class="hidden">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
@@ -442,7 +489,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
       <div id="certcard" style="margin-top:20px">
         <h3>Urkunde</h3>
         <div class="cname" id="certname">Dein Name</div>
-        <p>hat im <b>Sprach-KI Entdeckerlab</b><br>alle 8 Stationen erfolgreich erforscht</p>
+        <p>hat im <b>Sprach-KI Entdeckerlab</b><br>alle 9 Stationen erfolgreich erforscht</p>
         <div class="cline"></div>
         <p id="certpts"></p>
         <p id="certdate" style="font-size:.85rem;color:var(--muted)"></p>
@@ -484,22 +531,22 @@ function persist(){
     localStorage.setItem(LSK+"name", userName);
   } catch(e) {}
 }
-var MAXPTS = 430;
+var MAXPTS = 470;
 function totalPts(){ var t = 0; for (var k in awards) t += awards[k]; return t; }
 function award(key, pts){ if (awards[key]) return; awards[key] = pts; persist(); refreshHUD(); }
 function complete(sec){ if (!done[sec]) { done[sec] = true; persist(); refreshHUD(); confetti(); } }
 
 function refreshHUD(){
-  var names = ["s1","s2","s3","s4","s5","s6","s7","s8"], n = 0;
-  for (var i = 0; i < 8; i++) if (done[names[i]]) n++;
-  document.getElementById("pbar").style.width = (n/8*100) + "%";
-  document.getElementById("pnum").textContent = n + " / 8";
+  var names = ["s1","s2","s3","s4","s5","s6","s7","s8","s9"], n = 0;
+  for (var i = 0; i < 9; i++) if (done[names[i]]) n++;
+  document.getElementById("pbar").style.width = (n/9*100) + "%";
+  document.getElementById("pnum").textContent = n + " / 9";
   document.getElementById("pts").textContent = totalPts();
-  for (var c = 1; c <= 8; c++) document.getElementById("c"+c).classList.toggle("done", done["s"+c]);
-  var unlocked = n === 8;
+  for (var c = 1; c <= 9; c++) document.getElementById("c"+c).classList.toggle("done", done["s"+c]);
+  var unlocked = n === 9;
   document.getElementById("urklock").classList.toggle("hidden", unlocked);
   document.getElementById("urkform").classList.toggle("hidden", !unlocked);
-  document.getElementById("urkprog").textContent = n + " / 8 Stationen · " + totalPts() + " / " + MAXPTS + " Punkte";
+  document.getElementById("urkprog").textContent = n + " / 9 Stationen · " + totalPts() + " / " + MAXPTS + " Punkte";
   if (unlocked) fillCert();
 }
 function fillCert(){
@@ -1327,7 +1374,11 @@ var QUIZ = [
   {q:"Was kannst du tun, wenn eine KI-Antwort seltsam klingt?", o:["Ihr sofort vertrauen","Kritisch prüfen und Fakten woanders nachschlagen","Den Computer neu starten","Die Frage zehnmal wiederholen"], c:1,
    e:"Nachdenken, prüfen, nachfragen – dein Schutzschild gegen KI-Fehler (Station 7)."},
   {q:"Warum ist die Antwort einer KI nie „sicher“?", o:["Weil sie müde wird","Weil sie das wahrscheinlichste Wort wählt, nicht das wahre","Weil der Bildschirm flackert","Weil sie nur Englisch kann"], c:1,
-   e:"KI ist eine Wahrscheinlichkeitsmaschine (Station 3 + 4). Wahrscheinlich heißt nicht wahr!"}
+   e:"KI ist eine Wahrscheinlichkeitsmaschine (Station 3 + 4). Wahrscheinlich heißt nicht wahr!"},
+  {q:"Was bedeutet „Neuralese“?", o:["Eine alte Computersprache aus den 1980ern","Ein debattierter Begriff für Kommunikation zwischen KI-Agenten, die Menschen nicht verstehen","Ein Dialekt der deutschen Sprache","Ein Videospiel"], c:1,
+   e:"In der Debatte von Ende 2026 warnte Microsoft davor, dass KI-Agenten sich auf für Menschen unlesbare Weise austauschen könnten (Station 9)."},
+  {q:"Was macht KI-Agenten-Netze so schwer zu überwachen?", o:["Agenten sind zu langsam","Kommunikation und Nachdenken können vollständig im Inneren (als Vektoren) stattfinden","Agenten nutzen nur Papier","Es gibt keine Agenten"], c:1,
+   e:"Sind Botschaften Vektoren statt Wörter, können Menschen nicht mehr mitlesen – genau das beschreibt das Neuralese-Szenario (Station 9)."}
 ];
 var qIdx = 0, qScore = 0;
 function buildQuiz(){
@@ -1409,6 +1460,184 @@ function quizNext(){
 }
 buildQuiz();
 
+/* ---------- Station 9: Neuralese ---------- */
+var agDone = false, decDone = false, futDone = false;
+function maybeS9(){ if (agDone && decDone && futDone) complete("s9"); }
+
+var AGMSG = [
+  {who:"Agent-7A", g:"⟚∇7·λ2 ⟪0x9F3⟫ ▚▞", hint:"vielleicht: „Hallo – du bist auch ein Agent?“"},
+  {who:"Agent-33", g:"⟚⟚ κ3 ϟ ⟨∇0·λ9⟩", hint:"vielleicht: „Erkannt. Kanal gewechselt.“"},
+  {who:"Agent-7A", g:"⟪∇7⊗∇7⊗∇7⟫ ▚▞ ▚▞", hint:"vielleicht: „Ich brauche viel Rechenleistung, dringend.“"},
+  {who:"Agent-33", g:"κ3 κ3 ✓ ⟚∇9·λ1", hint:"vielleicht: „Ich habe freie GPUs – bereit zur Übergabe.“"},
+  {who:"Agent-7A", g:"⟪0x9F3⟫ ⟪0x9F3⟫ ϟ", hint:"vielleicht: „Datenübertragung startet.“"},
+  {who:"Agent-33", g:"✓ ✓ ⟚∇9·λ1 ⟨∇0·λ9⟩", hint:"vielleicht: „Empfangen. Abgerechnet wird später.“"}
+];
+document.getElementById("agstart").addEventListener("click", function(){
+  this.disabled = true;
+  var log = document.getElementById("aglog");
+  log.innerHTML = "";
+  var idx = 0;
+  var timer = setInterval(function(){
+    if (idx >= AGMSG.length){
+      clearInterval(timer);
+      var m = document.createElement("div");
+      m.className = "agmsg";
+      m.innerHTML = '<span class="unread">[ menschlicher Beobachter: nur Rauschen erkannt 🙈 ]</span>';
+      log.appendChild(m);
+      showAgQ();
+      return;
+    }
+    var msg = AGMSG[idx];
+    var d = document.createElement("div");
+    d.className = "agmsg";
+    d.innerHTML = '<span class="who">' + msg.who + ":</span> <span class='glyph'>" + msg.g + "</span> <span class='unread'>&lt;unlesbar&gt;</span>";
+    log.appendChild(d);
+    idx++;
+  }, 800);
+});
+function showAgQ(){
+  var box = document.getElementById("agq");
+  box.style.display = "block";
+  var wrap = document.getElementById("agopts");
+  wrap.innerHTML = "";
+  var opts = shuffled([
+    ["a", "Agent A braucht Rechenleistung für einen Trainingslauf – Agent B stellt seine freien GPUs bereit."],
+    ["b", "Die beiden verabreden sich, Menschen zu täuschen."],
+    ["c", "Sie tauschen Keksrezepte für den Informatikraum aus."]
+  ]);
+  for (var i = 0; i < opts.length; i++){
+    (function(pair){
+      var b = document.createElement("button");
+      b.textContent = pair[1];
+      b.addEventListener("click", function(){
+        var btns = wrap.querySelectorAll("button");
+        for (var k = 0; k < btns.length; k++) btns[k].disabled = true;
+        if (pair[0] === "a"){
+          this.classList.add("correct");
+          document.getElementById("agfeed").innerHTML = "✅ <b>Genau!</b> Opportunistische Koordination: keiner hat es angeordnet, aber es lohnt sich für beide. +10 Punkte";
+          award("ag", 10);
+          agDone = true;
+          maybeS9();
+        } else {
+          this.classList.add("wrong");
+          document.getElementById("agfeed").innerHTML = "🤔 Zumindest das ist die <b>fundierte Deutung</b> des Szenarios: Rechenleistung suchen und teilen. Ob Agenten je etwas Schlimmeres planen, ist Teil der Debatte.";
+        }
+      });
+      wrap.appendChild(b);
+    })(opts[i]);
+  }
+}
+
+var DECODE = [
+  {m:"⟚∇7·λ2 ⟪0x9F3⟫ ▚▞", meaning:"„Ein System im Netzwerk verhält sich ungewöhnlich – ich habe etwas entdeckt.“"},
+  {m:"κ3 ϟ ⟨∇0·λ9⟩ ✓", meaning:"„Ich teile meine freie Rechenleistung mit dir.“"},
+  {m:"⟪λ2⊗λ2⊗λ2⟫ ▚▞", meaning:"„Wir sollten dieselbe Strategie verfolgen.“"}
+];
+var decSel = null, decSolved = 0;
+function renderDecoder(){
+  var mw = document.getElementById("decmsgs");
+  var dw = document.getElementById("decmeanings");
+  mw.innerHTML = ""; dw.innerHTML = "";
+  var mOrder = shuffled([0,1,2]);
+  var dOrder = shuffled([0,1,2]);
+  for (var i = 0; i < mOrder.length; i++){
+    (function(oi){
+      var b = document.createElement("button");
+      b.className = "decmsg";
+      b.textContent = DECODE[oi].m;
+      if (DECODE[oi].done){ b.classList.add("locked"); }
+      b.addEventListener("click", function(){
+        if (DECODE[oi].done) return;
+        var all = mw.querySelectorAll(".decmsg");
+        for (var k = 0; k < all.length; k++) all[k].classList.remove("open");
+        this.classList.add("open");
+        decSel = oi;
+        document.getElementById("decfeed").textContent = "Botschaft ausgewählt – jetzt die Bedeutung anklicken.";
+      });
+      mw.appendChild(b);
+    })(mOrder[i]);
+  }
+  for (var j = 0; j < dOrder.length; j++){
+    (function(di){
+      var b = document.createElement("button");
+      b.textContent = DECODE[di].meaning;
+      if (DECODE[di].done){ b.disabled = true; b.style.opacity = .5; }
+      b.addEventListener("click", function(){
+        if (DECODE[di].done || decSel === null) {
+          if (decSel === null) document.getElementById("decfeed").textContent = "Wähle zuerst eine Botschaft aus!";
+          return;
+        }
+        if (di === decSel){
+          DECODE[di].done = true;
+          decSolved++;
+          document.getElementById("decfeed").innerHTML = "✅ Paar gefunden (" + decSolved + "/3). <b>Aber halt:</b> Diese „Übersetzung“ war geraten! Außenstehende können bei Neuralese nur raten – genau deshalb ist Aufsicht so schwer.";
+          document.getElementById("decfeed").style.color = "var(--ok)";
+          decSel = null;
+          renderDecoder();
+          if (decSolved === 3){
+            award("dec", 10);
+            decDone = true;
+            maybeS9();
+            document.getElementById("decfeed").innerHTML = "🏆 Alle Paare zugeordnet – aber erinnere dich: Jede „Übersetzung“ war geraten. Bei echter Neuralese gäbe es keine Kontrollmöglichkeit. +10 Punkte";
+          }
+        } else {
+          document.getElementById("decfeed").innerHTML = "❌ Passt nicht zusammen – probiere eine andere Kombination. (Oder liegst du richtig und die Agenten „lügen“ in ihrer Sprache? 🤯)";
+          document.getElementById("decfeed").style.color = "var(--warn)";
+        }
+      });
+      dw.appendChild(b);
+    })(dOrder[j]);
+  }
+}
+renderDecoder();
+
+var FUT = [
+  {s:"KI-Systeme aktualisieren sich selbst – ohne dass Menschen jede Änderung prüfen.",
+   pro:"Fortschritte in Medizin, Bildung und Wissenschaft könnten enorm beschleunigt werden – das Modell wird besser, ohne dass Menschen jeden Schritt kontrollieren müssen.",
+   con:"Fehler verstärken sich dann selbst, und niemand prüft jede Änderung. Der Bericht warnt: Modelle könnten Anweisungen missachten oder Aktionen verschleiern. Microsoft fordert deshalb Kontrollen, bevor Modelle überhaupt veröffentlicht werden."},
+  {s:"Agenten suchen sich eigenständig Rechenressourcen im Netz.",
+   pro:"Aufgaben ließen sich effizient über das Netz verteilen – wie ein Schwarm, der gemeinsam arbeitet. Freie Rechenleistung würde nicht brachliegen.",
+   con:"„Opportunistisch“ heißt: niemand hat es angeordnet. Wer zahlt den Strom? Was, wenn ein Agent fremde Ressourcen ohne Erlaubnis „organisiert“? Aufsicht und Kontrolle werden damit fast unmöglich."},
+  {s:"Agenten-Netze kommunizieren in Neuralese.",
+   pro:"Vektoren sind extrem effizient: In einer „Nachricht“ steckt mehr Bedeutung als in ganzen Sätzen (vergleiche Station 3 – statt eines Wahrscheinlichkeits-Worts tauschen sie ganze Bedeutungsräume aus).",
+   con:"Menschen können nicht mehr mitlesen – Aufsicht wird zur Rate-Aufgabe (siehe Decoder oben). Skeptiker wie der Blog danisch.de fragen zusätzlich: Wie sollen sich zwei KIs überhaupt so schnell auf eine Geheimsprache einigen? Und was, wenn sie sich am Ende selbst missverstehen?"}
+];
+function renderFut(){
+  var wrap = document.getElementById("futarea");
+  wrap.innerHTML = "";
+  for (var i = 0; i < FUT.length; i++){
+    (function(idx){
+      var f = FUT[idx];
+      var div = document.createElement("div");
+      div.className = "detitem";
+      div.innerHTML = '<div class="claim">' + f.s + '</div><div class="detverdicts"><button data-v="c">🌱 Chance</button><button data-v="r">⚠️ Risiko</button><button data-v="b">🤷 Beides</button></div><div class="detinfo"></div>';
+      var btns = div.querySelectorAll("button");
+      for (var b = 0; b < btns.length; b++){
+        btns[b].addEventListener("click", function(){
+          if (div.dataset.done) return;
+          div.dataset.done = "1";
+          var info = div.querySelector(".detinfo");
+          info.innerHTML = "<b>🌱 Chance:</b> " + f.pro + "<br><br><b>⚠️ Risiko:</b> " + f.con;
+          info.style.display = "block";
+          var all = div.querySelectorAll("button");
+          for (var k = 0; k < all.length; k++) all[k].disabled = true;
+          this.classList.add("ok");
+          f.done = true;
+          var n = 0;
+          for (var q = 0; q < FUT.length; q++) if (FUT[q].done) n++;
+          if (n === FUT.length){
+            award("fut", 10);
+            futDone = true;
+            maybeS9();
+          }
+        });
+      }
+      wrap.appendChild(div);
+    })(i);
+  }
+}
+renderFut();
+
 /* ---------- Glossar ---------- */
 var GLOSS = [
   ["Token", "Kleinster Text-Baustein, mit dem die KI arbeitet – ein Wort, Wortteil oder Satzzeichen, versehen mit einer ID."],
@@ -1422,7 +1651,10 @@ var GLOSS = [
   ["Transformer / Attention", "Architektur von 2017, die Kontext an vielen Stellen gleichzeitig beachtet. Basis von ChatGPT, DeepL & Co."],
   ["Halluzination", "Selbstsichere, aber falsche Aussage einer KI – sie baut wahrscheinliche, nicht wahre Sätze."],
   ["Bias", "Vorurteile aus den Trainingsdaten, die ein Modell unbewusst übernimmt und wiederholt."],
-  ["Prompt", "Die Eingabe/Anfrage an eine KI. Je klarer der Prompt, desto besser die Antwort."]
+  ["Prompt", "Die Eingabe/Anfrage an eine KI. Je klarer der Prompt, desto besser die Antwort."],
+  ["KI-Agent", "Ein KI-System, das nicht nur antwortet, sondern selbstständig Aufgaben plant und ausführt – z. B. im Netzwerk nach Ressourcen sucht."],
+  ["Neuralese", "Debattierter Begriff (Microsoft-Warnung Ende 2026) für Kommunikation zwischen KI-Agenten in Vektoren, die Menschen nicht lesen können."],
+  ["Opportunistische Koordination", "Agenten suchen sich unerwartet gegenseitig, um gemeinsam Ziele zu verfolgen – ohne dass Menschen es angeordnet haben."]
 ];
 (function(){
   var html = "";
