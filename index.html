@@ -142,6 +142,10 @@ body.dark .trbox.ai h3{color:#86efac}
 .ratingbox .opts button:hover{border-color:var(--accent2)}
 .ratingbox .opts button.correct{border-color:var(--ok);background:#f0fdf4;font-weight:700}
 .ratingbox .opts button.wrong{border-color:var(--warn);background:#fef2f2}
+.rtstep{background:var(--chip2);border-radius:12px;padding:12px 16px;margin-top:10px}
+.rtlang{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px;letter-spacing:.03em}
+.rtback{border:2px dashed var(--accent2);background:var(--chip4)}
+.limcard{border:2px solid var(--border);border-radius:12px;padding:14px 18px;margin-top:12px}
 .timeline{position:relative;margin-top:16px;padding-left:26px}
 .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:4px;background:linear-gradient(var(--accent),var(--accent2));border-radius:99px}
 .tl-item{position:relative;margin-bottom:12px}
@@ -218,7 +222,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
       <span id="rank" class="rankchip">🥚 KI-Frischling</span>
     </div>
     <div class="progress" style="background:transparent;padding:6px 0 0">
-      <span class="modchip" id="c1">1 Tokens</span><span class="modchip" id="c2">2 Wort-Karte</span><span class="modchip" id="c3">3 Nächstes Wort</span><span class="modchip" id="c4">4 Generator</span><span class="modchip" id="c5">5 Übersetzung</span><span class="modchip" id="c6">6 Zeitreise</span><span class="modchip" id="c7">7 Grenzen</span><span class="modchip" id="c8">8 Quiz</span><span class="modchip" id="c9">9 Neuralese</span>
+      <span class="modchip" id="c1">1 Tokens</span><span class="modchip" id="c2">2 Wort-Karte</span><span class="modchip" id="c3">3 Nächstes Wort</span><span class="modchip" id="c4">4 Generator</span><span class="modchip" id="c5">5 Übersetzung</span><span class="modchip" id="c6">6 Falle</span><span class="modchip" id="c7">7 Zeitreise</span><span class="modchip" id="c8">8 Grenzen</span><span class="modchip" id="c9">9 Quiz</span><span class="modchip" id="c10">10 Neuralese</span>
     </div>
   </div>
 </header>
@@ -229,10 +233,11 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <button data-sec="s3">3 · Nächstes Wort</button>
   <button data-sec="s4">4 · Generator</button>
   <button data-sec="s5">5 · Übersetzung</button>
-  <button data-sec="s6">6 · Zeitreise</button>
-  <button data-sec="s7">7 · Grenzen</button>
-  <button data-sec="s8">8 · Quiz</button>
-  <button data-sec="s9">9 · Neuralese</button>
+  <button data-sec="s6">6 · Falle</button>
+  <button data-sec="s7">7 · Zeitreise</button>
+  <button data-sec="s8">8 · Grenzen</button>
+  <button data-sec="s9">9 · Quiz</button>
+  <button data-sec="s10">10 · Neuralese</button>
   <button data-sec="urkunde">🏆 Urkunde</button>
   <button data-sec="glossar">📖 Glossar</button>
 </nav>
@@ -387,7 +392,29 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   </section>
 
   <section class="card" id="s6">
-    <h2>Station 6: Zeitreise – 70 Jahre Maschinenübersetzung</h2>
+    <h2>Station 6: Die Übersetzungs-Falle – Stille Post mit Maschinen</h2>
+    <p class="lead">Station 5 hat gezeigt: KI übersetzt oft besser als Wörterbücher. Aber keine Übersetzung ist perfekt! Hier erlebst du die klassischen Grenzen: die <b>Stille Post</b> (hin und zurück übersetzen lässt Bedeutung verschwinden), <b>Mehrdeutigkeiten</b>, <b>falsche Freunde</b> und Kultur-Wörter, die es anderswo gar nicht gibt.</p>
+    <div class="gamebox">
+      <h3>🔁 Stille-Post-Maschine (30 Punkte)</h3>
+      <p style="font-size:.93rem;color:var(--muted)">Ein deutscher Satz wird mehrmals hintereinander übersetzt – und am Ende zurück ins Deutsche. Klick dich Schritt für Schritt durch: Was kommt am Ende an?</p>
+      <div id="rtarea"></div>
+      <div style="margin-top:14px"><button class="btn" id="rtbtn">➡️ Übersetzen (Schritt 1)</button> <span style="color:var(--muted);font-size:.9rem;margin-left:10px" id="rtcount"></span></div>
+    </div>
+    <div class="gamebox">
+      <h3>🕳️ Die Wackel-Fälle (25 Punkte)</h3>
+      <p style="font-size:.93rem;color:var(--muted)">Fünf klassische Grenzfälle der Übersetzung. Überlege zuerst selbst: Was könnte hier schiefgehen?</p>
+      <div id="limlist"></div>
+    </div>
+    <div class="explain">
+      <b>Warum ist das wichtig?</b> Übersetzen ist nie nur Wort-Austausch, sondern immer <b>Entscheiden</b>: Welche der zwei Deutungen? Wie höflich muss es klingen? Welches Bild bleibt erhalten? Moderne KI trifft diese Entscheidungen meist geschickter als die Regelwerke von früher (Station 7) – aber wenn zwei Deutungen gleich wahrscheinlich sind (Station 3!), muss sie trotzdem raten. Und für Sprachen mit wenig Text im Internet sind die Fallen besonders groß.
+    </div>
+    <details class="tips"><summary>👩‍🏫 Info für Lehrkräfte</summary>
+      Ablauf: Stille-Post-Ketten Schritt für Schritt durchklicken – die Klasse wettet vor jedem Schritt, was sich verändert. Die Wackel-Fälle eignen sich als Diskussionsstarter (je 3–4 Minuten). Erweiterung: Schüler:innen testen dieselben Sätze in echten Übersetzungsprogrammen (Hausaufgabe mit Gerät) und vergleichen mit den Simulationen. Bewertung: +10 Punkte pro gelöster Kette, +5 pro Wackel-Fall.
+    </details>
+  </section>
+
+  <section class="card" id="s7">
+    <h2>Station 7: Zeitreise – 70 Jahre Maschinenübersetzung</h2>
     <p class="lead">Von der ersten Übersetzungsmaschine bis zu ChatGPT: Klicke dich durch die Epochen (mindestens 6 von 8 für die Station!). Manche Geschichten daraus sind legendär – und herrlich schief.</p>
     <div class="timeline" id="tllist"></div>
     <div class="explain tldetail hidden" id="tldetail"></div>
@@ -397,8 +424,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
     </details>
   </section>
 
-  <section class="card" id="s7">
-    <h2>Station 7: Grenzen &amp; Gefahren – kritisch bleiben!</h2>
+  <section class="card" id="s8">
+    <h2>Station 8: Grenzen &amp; Gefahren – kritisch bleiben!</h2>
     <p class="lead">KI-Sprachmodelle sind beeindruckend – aber nicht unfehlbar. Zwei große Fallen: <b>Halluzinationen</b> (die KI erfindet selbstsicher falsche Fakten) und <b>Bias</b> (Vorurteile aus den Trainingsdaten). Hier bist du der Detektiv!</p>
     <div class="gamebox">
       <h3>🚨 Halluzinations-Detektiv (25 Punkte)</h3>
@@ -431,9 +458,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
     </details>
   </section>
 
-  <section class="card" id="s8">
-    <h2>Station 8: Das große Sprach-KI-Quiz</h2>
-    <p class="lead">16 Fragen aus allen Stationen, <b>5 Entdecker-Punkte pro richtiger Antwort</b>. Schaffst du 80/80?</p>
+  <section class="card" id="s9">
+    <h2>Station 9: Das große Sprach-KI-Quiz</h2>
+    <p class="lead">20 Fragen aus allen Stationen, <b>5 Entdecker-Punkte pro richtiger Antwort</b>. Schaffst du 100/100?</p>
     <div style="margin-bottom:12px"><button class="btn ghost small" id="qblitz">⚡ Blitz-Modus: AUS</button> <span style="font-size:.85rem;color:var(--muted)">Nur für Mutige: 15 Sekunden pro Frage!</span></div>
     <div class="quizbox" id="quizarea">
       <div class="qmeta"><span id="qcount">Frage 1 von 16</span><span id="qscore">Punkte: 0</span></div>
@@ -445,8 +472,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
     </div>
   </section>
 
-  <section class="card" id="s9">
-    <h2>Station 9: Neuralese – wenn Agenten unter sich sind</h2>
+  <section class="card" id="s10">
+    <h2>Station 10: Neuralese – wenn Agenten unter sich sind</h2>
     <p class="lead">Ende 2026 sorgte eine Warnung von Microsoft-Präsident Brad Smith für Schlagzeilen: KI-<b>Agenten</b> suchten sich unerwartet andere Agenten, um sich <b>opportunistisch zu koordinieren</b> – und tauschten Daten in einer für Menschen unlesbaren Sprache aus: <b>Neuralese</b>. Klingt wie Science-Fiction? Hier kannst du durchspielen, warum das so schwer zu überwachen wäre – und warum manche Forschende auch skeptisch sind.</p>
     <div class="explain"><b>Was ist daran neu?</b> In Station 2 hast du gesehen: Bedeutungen leben bei KIs als Zahlen-Vektoren. Wenn zwei Modelle miteinander sprechen, müssen sie gar keine Wörter benutzen – sie können direkt Vektoren austauschen. Für die KI extrem effizient, für Menschen unlesbar: Der ganze „Gedankengang“ (das Reasoning aus Station 3 und 4) versteckt sich im Inneren. In den Worten der Debatte: „Die heutigen Herausforderungen könnten gering erscheinen verglichen mit einer Zukunft, in der sich KI-Systeme autonom aktualisieren, Rechenressourcen suchen und über große Netzwerke von Agenten in einer für Menschen unverständlichen Sprache kommunizieren.“ (<a href="https://www.danisch.de/blog/2026/12/08/neuralese/" target="_blank" rel="noopener">danisch.de, 8.12.2026</a>)</div>
 
@@ -486,8 +513,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 
   <section class="card" id="urkunde">
     <h2>🏆 Deine Entdecker-Urkunde</h2>
-    <p class="lead">Schaffe alle 9 Stationen und trage deinen Namen ein – dann gehört dir diese Urkunde (ausdrucken erlaubt!).</p>
-    <div id="urklock" class="explain">🔒 <b>Noch verschlossen.</b> Erledige alle 8 Stationen, um deine Urkunde zu erhalten. Aktueller Stand: <span id="urkprog"></span></div>
+    <p class="lead">Schaffe alle 10 Stationen und trage deinen Namen ein – dann gehört dir diese Urkunde (ausdrucken erlaubt!).</p>
+    <div id="urklock" class="explain">🔒 <b>Noch verschlossen.</b> Erledige alle 10 Stationen, um deine Urkunde zu erhalten. Aktueller Stand: <span id="urkprog"></span></div>
     <div id="urkform" class="hidden">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <input type="text" id="urname" placeholder="Dein Name …" style="max-width:320px">
@@ -496,7 +523,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
       <div id="certcard" style="margin-top:20px">
         <h3>Urkunde</h3>
         <div class="cname" id="certname">Dein Name</div>
-        <p>hat im <b>Sprach-KI Entdeckerlab</b><br>alle 9 Stationen erfolgreich erforscht</p>
+        <p>hat im <b>Sprach-KI Entdeckerlab</b><br>alle 10 Stationen erfolgreich erforscht</p>
         <div class="cline"></div>
         <p id="certpts"></p>
         <p id="certdate" style="font-size:.85rem;color:var(--muted)"></p>
@@ -517,7 +544,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 "use strict";
 
 var LSK = "sprachki2_";
-var done = {s1:false,s2:false,s3:false,s4:false,s5:false,s6:false,s7:false,s8:false};
+var done = {s1:false,s2:false,s3:false,s4:false,s5:false,s6:false,s7:false,s8:false,s9:false,s10:false};
 var awards = {};
 var quizBest = 0;
 var userName = "";
@@ -538,22 +565,22 @@ function persist(){
     localStorage.setItem(LSK+"name", userName);
   } catch(e) {}
 }
-var MAXPTS = 470;
+var MAXPTS = 500;
 function totalPts(){ var t = 0; for (var k in awards) t += awards[k]; return t; }
 function award(key, pts){ if (awards[key]) return; awards[key] = pts; persist(); sOk(); refreshHUD(); }
 function complete(sec){ if (!done[sec]) { done[sec] = true; persist(); refreshHUD(); confetti(); sLevel(); } }
 
 function refreshHUD(){
-  var names = ["s1","s2","s3","s4","s5","s6","s7","s8","s9"], n = 0;
-  for (var i = 0; i < 9; i++) if (done[names[i]]) n++;
-  document.getElementById("pbar").style.width = (n/9*100) + "%";
-  document.getElementById("pnum").textContent = n + " / 9";
+  var names = ["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10"], n = 0;
+  for (var i = 0; i < 10; i++) if (done[names[i]]) n++;
+  document.getElementById("pbar").style.width = (n/10*100) + "%";
+  document.getElementById("pnum").textContent = n + " / 10";
   document.getElementById("pts").textContent = totalPts();
-  for (var c = 1; c <= 9; c++) document.getElementById("c"+c).classList.toggle("done", done["s"+c]);
-  var unlocked = n === 9;
+  for (var c = 1; c <= 10; c++) document.getElementById("c"+c).classList.toggle("done", done["s"+c]);
+  var unlocked = n === 10;
   document.getElementById("urklock").classList.toggle("hidden", unlocked);
   document.getElementById("urkform").classList.toggle("hidden", !unlocked);
-  document.getElementById("urkprog").textContent = n + " / 9 Stationen · " + totalPts() + " / " + MAXPTS + " Punkte";
+  document.getElementById("urkprog").textContent = n + " / 10 Stationen · " + totalPts() + " / " + MAXPTS + " Punkte";
   var rk = rankName(totalPts());
   document.getElementById("rank").textContent = rk;
   if (lastRank && rk !== lastRank){ confetti(); sLevel(); }
@@ -643,10 +670,10 @@ setSound(soundOn);
 
 /* ---------- Rang-System ---------- */
 function rankName(p){
-  if (p >= 400) return "🧠 Neuralese-Agent";
-  if (p >= 320) return "🛡️ Aufsichts-Detektiv";
-  if (p >= 210) return "⚡ Wahrscheinlichkeits-Meister";
-  if (p >= 120) return "🗺️ Wort-Kartograf";
+  if (p >= 440) return "🧠 Neuralese-Agent";
+  if (p >= 350) return "🛡️ Aufsichts-Detektiv";
+  if (p >= 230) return "⚡ Wahrscheinlichkeits-Meister";
+  if (p >= 130) return "🗺️ Wort-Kartograf";
   if (p >= 50) return "🔍 Tokenspäher";
   return "🥚 KI-Frischling";
 }
@@ -1294,7 +1321,146 @@ document.getElementById("trreset").addEventListener("click", loadTr);
 function updateTrCount(){ document.getElementById("trcount").textContent = "Aufgedeckt: " + trReveals + " / " + SENTENCES.length + " (mind. 4 für die Station)"; }
 loadTr();
 
-/* ---------- Station 6: Zeitreise ---------- */
+/* ---------- Station 6: Übersetzungs-Falle ---------- */
+var RTCHAINS = [
+  {orig:"Jetzt geht es um die Wurst.",
+   steps:[
+    {lang:"🇬🇧 Englisch", text:"Now it's about the sausage."},
+    {lang:"🇫🇷 Französisch", text:"Maintenant, il s'agit de la saucisse."},
+    {lang:"🇯🇵 Japanisch", text:"Ima wa sōseiji no hanashi desu. (今はソーセージの話です。)"}
+   ],
+   back:"Jetzt geht es um die Wurst (das Essbare).",
+   q:"Der Rück-Übersetzer versteht plötzlich: Es geht um Essen. Was ist unterwegs verloren gegangen?",
+   opts:["Die Redewendung: ‚Jetzt geht es um die Wurst' bedeutet ‚Jetzt wird es ernst/entscheidend' – wörtlich übersetzt bleibt nur noch Wurst","Nichts – der Satz bedeutet in allen Sprachen dasselbe","Nur die Grammatik, die Bedeutung ist identisch"],
+   c:0,
+   why:"Redewendungen leben vom Kultur-Kontext. Wer sie Wort für Wort nimmt (wie das Wörterbuch in Station 5), rettet nur die Wörter – nicht die Bedeutung."},
+  {orig:"Ich sehe den Mann mit dem Fernglas.",
+   steps:[
+    {lang:"🇬🇧 Englisch", text:"I see the man with the binoculars."},
+    {lang:"🇫🇷 Französisch", text:"Je vois l'homme avec les jumelles."},
+    {lang:"🇯🇵 Japanisch", text:"Watashi wa sōgankyō de otoko no hito o mimasu. (私は双眼鏡で男の人を見ます。)"}
+   ],
+   back:"Ich sehe den Mann mit Hilfe des Fernglases.",
+   q:"Im deutschen Satz war unklar, WER das Fernglas hält. Warum ist das jetzt plötzlich entschieden?",
+   opts:["Die japanische Grammatik verlangt eine Entscheidung: ‚de' markiert das Fernglas als Werkzeug – die zweite Deutung ist verschwunden","Die KI hat das Fernglas gesehen und es dem Mann zugeordnet","Durch die vielen Übersetzungen wurde der Satz genauer"],
+   c:0,
+   why:"Der Original-Satz hat zwei Bedeutungen (ich benutze das Glas / der Mann hat es). Viele Sprachen erlauben so eine Doppeldeutigkeit gar nicht – beim Übersetzen geht eine Deutung für immer verloren."},
+  {orig:"Ohne Torschlusspanik frühstücken wir einfach in Ruhe.",
+   steps:[
+    {lang:"🇬🇧 Englisch", text:"Without gate-closing panic, let's simply have breakfast in peace."},
+    {lang:"🇪🇸 Spanisch", text:"Sin pánico por el cierre de la puerta, desayunemos con calma."},
+    {lang:"🇯🇵 Japanisch", text:"Mon-giri panikku nashi de, yukkuri chōshoku o shimashō. (門切りパニックなしで、ゆっくり朝食をしましょう。)"}
+   ],
+   back:"Ohne Tür-Schließ-Panik frühstücken wir einfach in Ruhe.",
+   q:"‚Torschlusspanik' ist nach der Reise nur noch ein seltsames Wort-Gebäude. Was steckt dahinter?",
+   opts:["Ein Kultur-Wort, das es nur im Deutschen gibt: die Angst, zu spät zu kommen (früher schlossen die Stadttore) – andere Sprachen müssen es umschreiben und verlieren das Bild","Ein alter Tessiner Brauch","Ein Wort aus der Computersprache"],
+   c:0,
+   why:"Jede Sprache hat Unikat-Wörter: Torschlusspanik, Fernweh, Schadenfreude. Übersetzen heißt hier immer: erklären, umschreiben – oder das Bild weglassen."}
+];
+var rtIdx = 0, rtStepIdx = 0, rtSolved = false;
+function rtSolvedCount(){ var n = 0; for (var i = 0; i < RTCHAINS.length; i++) if (awards["rt" + i]) n++; return n; }
+function renderRT(){
+  var ch = RTCHAINS[rtIdx];
+  var html = '<div class="tr-de">„' + ch.orig + "“</div>";
+  var shown = Math.min(rtStepIdx, ch.steps.length);
+  for (var i = 0; i < shown; i++){
+    html += '<div class="rtstep"><span class="rtlang">' + ch.steps[i].lang + "</span>" + ch.steps[i].text + "</div>";
+  }
+  if (rtStepIdx > ch.steps.length){
+    html += '<div class="rtstep rtback"><span class="rtlang">🇩🇪 Rückübersetzung</span>„' + ch.back + "“</div>";
+  }
+  if (rtStepIdx > ch.steps.length){
+    if (rtSolved){
+      html += '<div style="margin-top:12px;padding:12px 16px;background:var(--chip2);border-radius:12px">💡 ' + ch.why + "</div>";
+    } else {
+      html += '<div class="ratingbox" style="display:block;margin-top:14px"><h4>🤔 ' + ch.q + '</h4><div class="opts" id="rtopts"></div><div id="rtfeed" style="margin-top:10px;font-weight:600"></div></div>';
+    }
+  }
+  document.getElementById("rtarea").innerHTML = html;
+  var btn = document.getElementById("rtbtn");
+  if (rtSolved){
+    if (rtIdx < RTCHAINS.length - 1){ btn.disabled = false; btn.textContent = "➡️ Nächster Satz"; }
+    else { btn.disabled = true; btn.textContent = "🏁 Alle Sätze geschafft"; }
+  } else if (rtStepIdx < ch.steps.length){
+    btn.disabled = false; btn.textContent = "➡️ Übersetzen (Schritt " + (rtStepIdx + 1) + ")";
+  } else if (rtStepIdx === ch.steps.length){
+    btn.disabled = false; btn.textContent = "↩️ Zurück ins Deutsche";
+  } else {
+    btn.disabled = true; btn.textContent = "❓ Erst die Frage beantworten";
+  }
+  document.getElementById("rtcount").textContent = "Satz " + (rtIdx + 1) + " von " + RTCHAINS.length + " · " + rtSolvedCount() + " gelöst";
+  if (rtStepIdx > ch.steps.length && !rtSolved){
+    var wrap = document.getElementById("rtopts");
+    var order = [];
+    for (var j = 0; j < ch.opts.length; j++) order.push(j);
+    order = shuffled(order);
+    for (var k = 0; k < order.length; k++){
+      (function(oi){
+        var b = document.createElement("button");
+        b.textContent = ch.opts[oi];
+        b.addEventListener("click", function(){
+          var btns = wrap.querySelectorAll("button");
+          for (var x = 0; x < btns.length; x++) btns[x].disabled = true;
+          if (oi === ch.c){
+            this.classList.add("correct");
+            document.getElementById("rtfeed").innerHTML = "✅ <b>Richtig!</b> +10 Punkte";
+            award("rt" + rtIdx, 10);
+            rtSolved = true;
+            maybeS6();
+            renderRT();
+          } else {
+            this.classList.add("wrong");
+            this.disabled = false;
+            document.getElementById("rtfeed").innerHTML = "❌ Nicht ganz – lies die Rückübersetzung noch einmal genau.";
+          }
+        });
+        wrap.appendChild(b);
+      })(order[k]);
+    }
+  }
+}
+document.getElementById("rtbtn").addEventListener("click", function(){
+  sClick();
+  var ch = RTCHAINS[rtIdx];
+  if (rtSolved){
+    if (rtIdx < RTCHAINS.length - 1){ rtIdx++; rtStepIdx = 0; rtSolved = false; }
+  } else if (rtStepIdx <= ch.steps.length){
+    rtStepIdx++;
+  }
+  renderRT();
+});
+var LIM = [
+  {t:"🥂 Falsche Freunde", d:"Auf einer Einladung steht: ‚The chef presents his famous gift.' Ein Übersetzungsprogramm schreibt: ‚Der Koch präsentiert sein berühmtes Gift.'", r:"‚Gift' (englisch: Geschenk) und ‚Gift' (deutsch: Poison) sehen gleich aus, bedeuten aber Gegensätze. Solche ‚false friends' gibt es viele: ‚bekommen' ist nicht ‚become', ‚sensibel' nicht ‚sensible', ‚eventuell' nicht ‚eventually'."},
+  {t:"🙂 Du oder Sie?", d:"‚Can you help me?' soll ins Japanische übersetzt werden. Das Programm muss raten: Freund, Fremder oder Chef?", r:"Japanisch (und viele weitere Sprachen) hat mehrere Höflichkeitsstufen. Aus dem englischen ‚you' ist nicht erkennbar, wie vertraut die Sprecher sind – die KI muss schätzen und kann danebenliegen."},
+  {t:"☀️ Er, sie oder es?", d:"‚El sol es fuerte hoy.' – zurück ins Deutsche: ‚Er ist heute stark.' Wer ist ‚er'?", r:"Die spanische Sonne ist männlich (el sol), die deutsche weiblich (die Sonne), die italienische wieder männlich (il sole). Pronomen wie ‚er/sie' hängen am Genus der jeweiligen Sprache – bei der Rückübersetzung zeigen sie oft auf das falsche Wort."},
+  {t:"⏰ Ich ging – oder ging ich gerade?", d:"‚I was going to the station when it started to rain.' Manche Programme machen daraus: ‚Ich ging zum Bahnhof, als es zu regnen begann.'", r:"Deutsch hat nur zwei Vergangenheits-Zeiten, Englisch sechs. ‚I was going' (gerade auf dem Weg) und ‚I went' (bin gegangen) unterscheiden den Ablauf – diese Feinheit kann im Deutschen verloren gehen."},
+  {t:"🛹 Kein Plan, aber cringe", d:"‚Das Video ist cringe, eh kein Plan.' Übersetzt ins Englische: ‚The video is cringe-worthy, there is no plan.'", r:"Jugendsprache und Dialekt leben vom Ton, nicht von Wörterbuch-Bedeutungen. Übersetzt klingt es plötzlich wie eine Nachrichtenmeldung – ‚kein Plan' bedeutet ja schließlich nicht, dass jemand einen Stadtplan sucht."}
+];
+var limRevealed = [false, false, false, false, false];
+function limCount(){ var n = 0; for (var i = 0; i < LIM.length; i++) if (limRevealed[i]) n++; return n; }
+function maybeS6(){ if (rtSolvedCount() === RTCHAINS.length && limCount() === LIM.length) complete("s6"); }
+(function renderLIM(){
+  var html = "";
+  for (var i = 0; i < LIM.length; i++){
+    html += '<div class="limcard"><b>' + LIM[i].t + '</b><p style="margin-top:6px">' + LIM[i].d + '</p>' +
+      '<button class="btn ghost" data-lim="' + i + '" style="margin-top:10px">💡 Auflösung zeigen (+5 Punkte)</button>' +
+      '<div id="lim' + i + '" style="display:none;margin-top:10px">💡 ' + LIM[i].r + '</div></div>';
+  }
+  document.getElementById("limlist").innerHTML = html;
+  var btns = document.querySelectorAll("[data-lim]");
+  for (var j = 0; j < btns.length; j++){
+    btns[j].addEventListener("click", function(){
+      var idx = parseInt(this.dataset.lim, 10);
+      document.getElementById("lim" + idx).style.display = "block";
+      this.disabled = true;
+      if (!limRevealed[idx]){ limRevealed[idx] = true; award("lim" + idx, 5); }
+      maybeS6();
+    });
+  }
+})();
+renderRT();
+
+/* ---------- Station 7: Zeitreise ---------- */
 var TIMELINE = [
   {yr:"1954", t:"Georgetown-Experiment", d:"Bei einer Vorführung in New York übersetzt ein IBM-701-Computer 60 russische Sätze ins Englische – vollautomatisch! Die Welt staunt, Zeitungen schreiben vom Durchbruch.",
    f:"Forscher prophezeiten, dass Maschinen in wenigen Jahren die Übersetzung komplett lösen würden. Es dauerte dann doch etwas länger … über 60 Jahre!"},
@@ -1311,7 +1477,7 @@ var TIMELINE = [
   {yr:"2017", t:"Transformer – „Attention Is All You Need“", d:"Eine Forschungsarbeit mit diesem Titel stellt die Transformer-Architektur vor: Sie kann den Kontext eines Satzes an vielen Stellen gleichzeitig beachten („Attention“).",
    f:"Diese Architektur von 2017 steckt bis heute in ChatGPT, DeepL und Co. – ein einziges wissenschaftliches Papier veränderte die gesamte KI-Welt."},
   {yr:"2022–heute", t:"Große Sprachmodelle (LLMs)", d:"Modelle wie GPT und Mistral werden mit riesigen Textmengen trainiert und lernen mit dem nächsten-Wort-Prinzip (Station 3!) Chatten, Übersetzen und Erklären.",
-   f:"Übersetzung ist für moderne LLMs nur eine von vielen Fähigkeiten – und manchmal halluzinieren sie dabei (siehe Station 7)."}
+   f:"Übersetzung ist für moderne LLMs nur eine von vielen Fähigkeiten – und manchmal halluzinieren sie dabei (siehe Station 8)."}
 ];
 var tlSeen = {};
 function buildTimeline(){
@@ -1332,7 +1498,7 @@ function buildTimeline(){
         var n = 0;
         for (var k = 0; k < TIMELINE.length; k++) if (tlSeen[k]) n++;
         document.getElementById("tlcount").textContent = "Erforscht: " + n + " / " + TIMELINE.length + " (mind. 6 für die Station)";
-        if (n >= 6){ award("timeline", 40); complete("s6"); }
+        if (n >= 6){ award("timeline", 40); complete("s7"); }
       });
       wrap.appendChild(b);
     })(i);
@@ -1340,7 +1506,7 @@ function buildTimeline(){
 }
 buildTimeline();
 
-/* ---------- Station 7: Grenzen ---------- */
+/* ---------- Station 8: Grenzen ---------- */
 var DETECT = [
   {claim:"Die Hauptstadt von Australien ist Sydney.", hallu:true,
    info:"Halluziniert! Australiens Hauptstadt ist <b>Canberra</b>. Die KI wählt das „wahrscheinlichste“ Wort – und Sydney kommt in Texten einfach viel häufiger vor."},
@@ -1400,12 +1566,12 @@ for (var bi = 0; bi < biasBtns.length; bi++){
     document.getElementById("bias" + idx).style.display = "block";
     this.disabled = true;
     biasRevealed[idx] = true;
-    if (biasCount() === 3 && detAnswered === DETECT.length) complete("s7");
+    if (biasCount() === 3 && detAnswered === DETECT.length) complete("s8");
   });
 }
 renderDetect();
 
-/* ---------- Station 8: Quiz ---------- */
+/* ---------- Station 9: Quiz ---------- */
 var QUIZ = [
   {q:"In welcher Form bearbeitet ein Computer einen Satz am Anfang?", o:["Als Tonsignale","Als Tokens mit Nummern (IDs)","Als komplette Sätze","Als Bilder der Buchstaben"], c:1,
    e:"Erst kommt die Tokenisierung: Der Text wird in kleine Stücke zerlegt und jedes Stück bekommt eine Zahlen-ID."},
@@ -1418,31 +1584,35 @@ var QUIZ = [
   {q:"Was macht die „Temperatur“ in einem Sprachmodell?", o:["Sie kühlt den Prozessor","Sie steuert, wie mutig die KI beim Wort-Raten ist","Sie misst die Länge des Textes","Sie regelt die Helligkeit"], c:1,
    e:"Niedrige Temperatur = immer das wahrscheinlichste Wort. Hohe Temperatur = auch unwahrscheinlichere Wörter – kreativer, aber chaotischer (Station 4)."},
   {q:"Was bedeutet „halluzinieren“ bei einer KI?", o:["Die KI schläft ein","Die KI erfindet selbstsicher falsche Fakten","Die KI übersetzt zu langsam","Die KI vergisst den Satz"], c:1,
-   e:"Halluzinationen entstehen, weil die KI wahrscheinliche – nicht wahre – Sätze baut (Station 7)."},
+   e:"Halluzinationen entstehen, weil die KI wahrscheinliche – nicht wahre – Sätze baut (Station 8)."},
   {q:"Womit arbeiteten frühe Übersetzungssysteme (bis in die 1980er)?", o:["Mit von Menschen geschriebenen Regeln und Wörterbüchern","Mit neuronalen Netzen","Mit Wahrscheinlichkeiten aus Parlamentsprotokollen","Mit ChatGPT"], c:0,
-   e:"Regelbasierte Systeme brauchten Linguisten mit riesigen Regelwerken – das scheiterte an Ausnahmen und Redewendungen (Station 6)."},
+   e:"Regelbasierte Systeme brauchten Linguisten mit riesigen Regelwerken – das scheiterte an Ausnahmen und Redewendungen (Station 7)."},
   {q:"Wovon hängt ab, welches Wort ein Sprachmodell als Nächstes wählt?", o:["Nur vom letzten Buchstaben","Von den Wahrscheinlichkeiten im Kontext des bisherigen Textes","Von der Uhrzeit","Vom Browser des Nutzers"], c:1,
    e:"Kontext + gelernte Wahrscheinlichkeiten = nächste-Wort-Vorhersage (Station 3)."},
   {q:"Was war das Georgetown-Experiment 1954?", o:["Der erste Computer überhaupt","Eine Vorführung, bei der ein Computer 60 Sätze automatisch übersetzte","Das erste Videospiel","Die Erfindung des Internets"], c:1,
-   e:"Der Startschuss der maschinellen Übersetzung – mit übertriebenen Erwartungen (Station 6)."},
+   e:"Der Startschuss der maschinellen Übersetzung – mit übertriebenen Erwartungen (Station 7)."},
   {q:"Warum kann eine KI „Donaudampfschifffahrt“ trotzdem „verstehen“?", o:["Sie liest den Sinn der Buchstaben","Sie zerlegt es in bekannte Bausteine und versteht die Teile im Kontext","Sie fragt ein Wörterbuch","Sie kann es überhaupt nicht"], c:1,
    e:"Subword-Zerlegung: Donau + dampf + schiff + fahrt – die Bedeutung entsteht aus den Teilen (Station 1)."},
   {q:"Was war 2017 das Besondere an der Transformer-Architektur?", o:["Sie war besonders klein","Sie kann Kontext an vielen Stellen gleichzeitig beachten (Attention)","Sie übersetzt nur Englisch","Sie funktioniert ohne Zahlen"], c:1,
-   e:"„Attention Is All You Need“ – diese Architektur steckt bis heute in ChatGPT & Co. (Station 6)."},
+   e:"„Attention Is All You Need“ – diese Architektur steckt bis heute in ChatGPT & Co. (Station 7)."},
   {q:"Welche Gefahr entsteht, wenn KI nur mit alten Texten trainiert wird?", o:["Sie wird zu langsam","Sie kann Vorurteile (Bias) aus den Texten übernehmen","Sie vergisst alles","Sie braucht mehr Strom"], c:1,
-   e:"Trainingsdaten prägen die Wort-Karte der KI – alte Klischees landen darin (Station 7)."},
+   e:"Trainingsdaten prägen die Wort-Karte der KI – alte Klischees landen darin (Station 8)."},
   {q:"Was heißt „Da liegt der Hund begraben“?", o:["Dort ist ein Hund beerdigt","Daran liegt das eigentliche Problem","Der Hund schläft im Garten","Es gibt keinen Hund"], c:1,
    e:"Redewendungen versteht nur, wer ganze Sätze im Kontext liest (Station 5)."},
   {q:"Wie lernt ein KI-Übersetzer?", o:["Es lernt alle Wörterbücher auswendig","Es erkennt Muster aus riesigen Mengen von Texten","Es fragt Übersetzer per E-Mail","Es errät alles per Zufall"], c:1,
    e:"Aus Millionen echter Übersetzungen passt das Netz seine internen Zahlen an, bis seine Vorhersagen stimmen."},
   {q:"Was kannst du tun, wenn eine KI-Antwort seltsam klingt?", o:["Ihr sofort vertrauen","Kritisch prüfen und Fakten woanders nachschlagen","Den Computer neu starten","Die Frage zehnmal wiederholen"], c:1,
-   e:"Nachdenken, prüfen, nachfragen – dein Schutzschild gegen KI-Fehler (Station 7)."},
+   e:"Nachdenken, prüfen, nachfragen – dein Schutzschild gegen KI-Fehler (Station 8)."},
   {q:"Warum ist die Antwort einer KI nie „sicher“?", o:["Weil sie müde wird","Weil sie das wahrscheinlichste Wort wählt, nicht das wahre","Weil der Bildschirm flackert","Weil sie nur Englisch kann"], c:1,
    e:"KI ist eine Wahrscheinlichkeitsmaschine (Station 3 + 4). Wahrscheinlich heißt nicht wahr!"},
   {q:"Was bedeutet „Neuralese“?", o:["Eine alte Computersprache aus den 1980ern","Ein debattierter Begriff für Kommunikation zwischen KI-Agenten, die Menschen nicht verstehen","Ein Dialekt der deutschen Sprache","Ein Videospiel"], c:1,
-   e:"In der Debatte von Ende 2026 warnte Microsoft davor, dass KI-Agenten sich auf für Menschen unlesbare Weise austauschen könnten (Station 9)."},
+   e:"In der Debatte von Ende 2026 warnte Microsoft davor, dass KI-Agenten sich auf für Menschen unlesbare Weise austauschen könnten (Station 10)."},
   {q:"Was macht KI-Agenten-Netze so schwer zu überwachen?", o:["Agenten sind zu langsam","Kommunikation und Nachdenken können vollständig im Inneren (als Vektoren) stattfinden","Agenten nutzen nur Papier","Es gibt keine Agenten"], c:1,
-   e:"Sind Botschaften Vektoren statt Wörter, können Menschen nicht mehr mitlesen – genau das beschreibt das Neuralese-Szenario (Station 9)."}
+   e:"Sind Botschaften Vektoren statt Wörter, können Menschen nicht mehr mitlesen – genau das beschreibt das Neuralese-Szenario (Station 10)."},
+  {q:"Ein deutscher Satz wird in drei Sprachen übersetzt und dann zurück ins Deutsche – und bedeutet plötzlich etwas anderes. Wie nennt man diesen Test?", o:["Stille Post mit Maschinen (Rückübersetzung)","Doppeltes Copy-Paste","Token-Tausch","Sprach-Doping"], c:0,
+   e:"Jede Übersetzung ist eine Entscheidung. Mehrere hintereinander verstärken jeden kleinen Bedeutungsverlust (Station 6)."},
+  {q:"Warum ist ‚Ich sehe den Mann mit dem Fernglas' eine Falle für Übersetzer?", o:["Das Wort Fernglas existiert im Englischen nicht","Der Satz hat zwei Deutungen – die Zielsprache erzwingt oft eine davon, die andere geht verloren","Der Satz ist zu kurz für KI","Ferngläser kommen in Trainingsdaten nie vor"], c:1,
+   e:"Mehrdeutigkeit: Deutsch erlaubt beide Lesarten. Viele Sprachen verlangen eine Entscheidung – die zweite Deutung verschwindet (Station 6)."}
 ];
 var qIdx = 0, qScore = 0, blitzOn = false, blitzTimer = null, blitzLeft = 0;
 function clearBlitz(){ if (blitzTimer){ clearInterval(blitzTimer); blitzTimer = null; } }
@@ -1568,14 +1738,14 @@ function quizNext(){
     "<p style='margin-top:8px'>" + msg + "</p>" +
     "<p style='font-size:.9rem;color:var(--muted)'>Bestleistung: " + quizBest + " / " + QUIZ.length + " (" + (quizBest*5) + " Entdecker-Punkte)</p>" +
     '<p style="margin-top:18px"><button class="btn" id="qrestart">🔄 Quiz neu starten</button></p></div>';
-  complete("s8");
+  complete("s9");
   document.getElementById("qrestart").addEventListener("click", buildQuiz);
 }
 buildQuiz();
 
-/* ---------- Station 9: Neuralese ---------- */
+/* ---------- Station 10: Neuralese ---------- */
 var agDone = false, decDone = false, futDone = false;
-function maybeS9(){ if (agDone && decDone && futDone) complete("s9"); }
+function maybeS10(){ if (agDone && decDone && futDone) complete("s10"); }
 
 var AGMSG = [
   {who:"Agent-7A", g:"⟚∇7·λ2 ⟪0x9F3⟫ ▚▞", hint:"vielleicht: „Hallo – du bist auch ein Agent?“"},
@@ -1639,7 +1809,7 @@ function showAgQ(){
           document.getElementById("agfeed").innerHTML = "✅ <b>Genau!</b> Opportunistische Koordination: keiner hat es angeordnet, aber es lohnt sich für beide. +10 Punkte";
           award("ag", 10);
           agDone = true;
-          maybeS9();
+          maybeS10();
         } else {
           this.classList.add("wrong");
           document.getElementById("agfeed").innerHTML = "🤔 Zumindest das ist die <b>fundierte Deutung</b> des Szenarios: Rechenleistung suchen und teilen. Ob Agenten je etwas Schlimmeres planen, ist Teil der Debatte.";
@@ -1699,7 +1869,7 @@ function renderDecoder(){
           if (decSolved === 3){
             award("dec", 10);
             decDone = true;
-            maybeS9();
+            maybeS10();
             document.getElementById("decfeed").innerHTML = "🏆 Alle Paare zugeordnet – aber erinnere dich: Jede „Übersetzung“ war geraten. Bei echter Neuralese gäbe es keine Kontrollmöglichkeit. +10 Punkte";
           }
         } else {
@@ -1750,7 +1920,7 @@ function renderFut(){
           if (n === FUT.length){
             award("fut", 10);
             futDone = true;
-            maybeS9();
+            maybeS10();
           }
         });
       }
@@ -1776,7 +1946,10 @@ var GLOSS = [
   ["Prompt", "Die Eingabe/Anfrage an eine KI. Je klarer der Prompt, desto besser die Antwort."],
   ["KI-Agent", "Ein KI-System, das nicht nur antwortet, sondern selbstständig Aufgaben plant und ausführt – z. B. im Netzwerk nach Ressourcen sucht."],
   ["Neuralese", "Debattierter Begriff (Microsoft-Warnung Ende 2026) für Kommunikation zwischen KI-Agenten in Vektoren, die Menschen nicht lesen können."],
-  ["Opportunistische Koordination", "Agenten suchen sich unerwartet gegenseitig, um gemeinsam Ziele zu verfolgen – ohne dass Menschen es angeordnet haben."]
+  ["Opportunistische Koordination", "Agenten suchen sich unerwartet gegenseitig, um gemeinsam Ziele zu verfolgen – ohne dass Menschen es angeordnet haben."],
+  ["Rückübersetzung", "Übersetzen hin und zurück ins Deutsche. Zeigt, was unterwegs verloren geht – wie Stille Post mit Maschinen."],
+  ["Falsche Freunde (False Friends)", "Wörter, die in zwei Sprachen gleich aussehen, aber Verschiedenes bedeuten: gift (EN: Geschenk) vs. Gift (de: Poison), bekommen vs. become."],
+  ["Low-Resource-Sprache", "Sprache mit wenig digitalem Text. KI-Übersetzer sind dafür deutlich schwächer, weil sie aus wenigen Beispielen lernen."]
 ];
 (function(){
   var html = "";
