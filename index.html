@@ -146,6 +146,7 @@ body.dark .trbox.ai h3{color:#86efac}
 .rtlang{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px;letter-spacing:.03em}
 .rtback{border:2px dashed var(--accent2);background:var(--chip4)}
 .limcard{border:2px solid var(--border);border-radius:12px;padding:14px 18px;margin-top:12px}
+.plain{border-left:4px solid var(--accent2);background:var(--chip2);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 16px;font-size:.95rem}
 .sqgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:430px;margin:12px 0}
 .sqcell{background:var(--chip2);border:2px solid var(--border);border-radius:8px;padding:9px 0;text-align:center;font-weight:700}
 .timeline{position:relative;margin-top:16px;padding-left:26px}
@@ -249,6 +250,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <section class="card active" id="s1">
     <h2>Station 1: Aus Text werden Zahlen</h2>
     <p class="lead">Ein Computer versteht keine Wörter – nur Zahlen. Der erste Schritt jeder Sprach-KI: Der Text wird in kleine Stücke zerlegt, <b>Tokens</b>. Wie genau das passiert, macht einen großen Unterschied. Wähle einen Modus und probiere es aus!</p>
+    <div class="plain">🧠 <b>Einfach erklärt:</b> Ein Computer liest keine Buchstaben wie du – er rechnet nur mit Zahlen. Jeder Text wird in kleine Bausteine (Tokens) zerlegt, und jeder Baustein bekommt eine Nummer – wie im Sportunterricht jedes Kind eine Startnummer. Alles Weitere ist Rechnen mit diesen Nummern. <i>Alltagsvergleich:</i> Wie LEGO – erst die einzelnen Steine kann man zählen, sortieren und neu zusammenbauen.</div>
     <div class="modebtns">
       <button data-mode="word" class="modebtn active">🔤 Wort-Tokens</button>
       <button data-mode="char" class="modebtn">🔡 Zeichen-Tokens</button>
@@ -290,6 +292,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <section class="card" id="s2">
     <h2>Station 2: Die Karte der Wörter</h2>
     <p class="lead">KI-Modelle wandeln jedes Token in eine Zahlenliste um – einen <b>Wort-Vektor</b> (Embedding). Auf der Karte siehst du eine vereinfachte 2D-Version: Wörter mit ähnlicher Bedeutung liegen nah beieinander. <b>Klicke Wörter an, finde Außenseiter und rechne mit Bedeutungen!</b></p>
+    <div class="plain">🧠 <b>Einfach erklärt:</b> Der KI wird Bedeutung als <b>Ort auf einer Landkarte</b> gespeichert. Wörter, die oft in ähnlichen Sätzen vorkommen, liegen nah beieinander – so wie Cliquen sich in der Pause am selben Ort treffen. „Hund“ und „Katze“ sind Nachbarn, „Hund“ und „Kühlschrank“ liegen weit auseinander. Deshalb kann die KI mit Bedeutungen <i>rechnen</i>.</div>
     <div class="two-col">
       <div>
         <svg id="vecmap" viewBox="0 0 100 100" role="img" aria-label="Karte der Wortvektoren"></svg>
@@ -328,6 +331,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <section class="card" id="s3">
     <h2>Station 3: Das Raten der KI – was kommt als Nächstes?</h2>
     <p class="lead">Sprachmodelle wie ChatGPT haben eine einzige Kern-Aufgabe: <b>das nächste Wort vorhersagen</b> – immer und immer wieder. Sie wählen dabei nie „das richtige Wort“, sondern das <b>wahrscheinlichste</b>. Rate mit: Was würde die KI wählen?</p>
+    <div class="plain">🧠 <b>Einfach erklärt:</b> Eine Sprach-KI ist eine Profi-Raterin: Sie wettet darauf, welches Wort als Nächstes kommt – mit Prozenten, wie eine Wetter-App (70 % Regen → nimm den Regenschirm). Es gibt nie „das richtige Wort“, sondern nur wahrscheinlichere und unwahrscheinlichere. Genau dieses Wetten macht sie millionenfach pro Antwort.</div>
     <div id="pexwrap"></div>
     <div class="probbox" id="probbox">
       <h4>📊 So sieht die KI die Wahrscheinlichkeiten</h4>
@@ -346,6 +350,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <section class="card" id="s4">
     <h2>Station 4: Der Textgenerator – KI schreibt Wort für Wort</h2>
     <p class="lead">Jetzt siehst du live, wie eine KI „denkt“: Sie erzeugt <b>ein Token nach dem anderen</b> und zeigt dabei, wie sicher sie sich jeweils ist. Der Regler <b>Temperatur</b> steuert, ob sie immer das wahrscheinlichste Wort nimmt oder mutiger rät.</p>
+    <div class="plain">🧠 <b>Einfach erklärt:</b> ChatGPT &amp; Co. sind im Kern ein Tastatur-Vorschlag in Endlosschleife: Wort raten – dranhängen – nächstes Wort raten – dranhängen … Der Temperatur-Regler entscheidet, ob immer der sichere Vorschlag kommt (nüchtern) oder manchmal ein mutiger (kreativ). Alles, was du je von einer KI gelesen hast, ist genau so entstanden.</div>
     <div class="presets" style="margin-bottom:4px">
       <span style="align-self:center;color:var(--muted);font-size:.85rem">Thema:</span>
       <button class="topicbtn active" data-topic="0">🐶 Mein Roboterhund</button>
@@ -373,6 +378,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 <section class="card" id="s5">
     <h2>Station 5: Das Übersetzungs-Duell – Wörterbuch gegen KI</h2>
     <p class="lead">Ein Wörterbuch übersetzt <b>Wort für Wort</b>. Eine KI liest den <b>ganzen Satz</b> und kennt Redewendungen, Wortstellung und Bedeutung. Klicke zuerst die deutschen Wörter an, um die wörtliche Übersetzung Stück für Stück zusammenzubauen – dann rate, was der Satz wirklich heißt!</p>
+    <div class="plain">🧠 <b>Einfach erklärt:</b> Ein Wörterbuch übersetzt wie ein Stempel: jedes Wort einzeln, in gleicher Reihenfolge. Eine KI liest zuerst den ganzen Satz und fragt: <i>Was will diese Person eigentlich sagen?</i> Deshalb gewinnt sie bei Redewendungen – sie hat Millionen echter Satz-Übersetzungen gesehen, nicht nur Wort-Listen.</div>
     <div class="presets" id="trpresets" style="margin-bottom:6px"></div>
     <div class="tr-de" id="trde" style="font-size:1.15rem;font-weight:700;margin:10px 0"></div>
     <div class="tr-words" id="trwords" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div>
@@ -397,6 +403,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <section class="card" id="s6">
     <h2>Station 6: Die Übersetzungs-Falle – Stille Post mit Maschinen</h2>
     <p class="lead">Station 5 hat gezeigt: KI übersetzt oft besser als Wörterbücher. Aber keine Übersetzung ist perfekt! Hier erlebst du die klassischen Grenzen: die <b>Stille Post</b> (hin und zurück übersetzen lässt Bedeutung verschwinden), <b>Mehrdeutigkeiten</b>, <b>falsche Freunde</b> und Kultur-Wörter, die es anderswo gar nicht gibt.</p>
+    <div class="plain">🧠 <b>Einfach erklärt:</b> Übersetzen heißt immer auch verlieren: Manche Wörter, Witze und Doppeldeutigkeiten existieren nur in einer Sprache. Bei der Stille Post summieren sich die kleinen Verluste – am Ende kann etwas ganz anderes ankommen. Das gilt für Menschen und für Maschinen.</div>
     <div class="gamebox">
       <h3>🔁 Stille-Post-Maschine (30 Punkte)</h3>
       <p style="font-size:.93rem;color:var(--muted)">Ein deutscher Satz wird mehrmals hintereinander übersetzt – und am Ende zurück ins Deutsche. Klick dich Schritt für Schritt durch: Was kommt am Ende an?</p>
@@ -419,6 +426,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <section class="card" id="s7">
     <h2>Station 7: Fackeln, Flaggen &amp; Türme – Signale über große Distanzen</h2>
     <p class="lead">Lange vor Computern mussten Menschen Nachrichten über viele Kilometer schicken: mit Rauch, Fackeln, Flaggen und Türmen mit beweglichen Zeichen. Alle diese Erfindungen machen dasselbe wie eine Sprach-KI: Sie <b>verwandeln Sprache in Zeichen-Codes</b>, die man über die Entfernung übertragen kann – und sie haben alle ihre Grenzen.</p>
+    <div class="plain">🧠 <b>Einfach erklärt:</b> Damit eine Nachricht weit trägt, muss man sie in erkennbare Signale verwandeln: Fackeln, Flaggen, Turm-Arme. Dazu braucht man eine feste Abmachung (Code), z. B. „3 Fackeln links + 1 rechts = bestimmter Buchstabe“. Dieses Übersetzen von Sprache in Zahlen-Codes ist der Ur-Opa der Computer-Technik.</div>
     <div class="gamebox">
       <h3>🔥 Fackel-Telegraf: das Quadrat des Polybios (25 Punkte)</h3>
       <p style="font-size:.93rem;color:var(--muted)">Vor über 2000 Jahren: Die Anzahl der Fackeln links und rechts wählt Zeile und Spalte eines Buchstaben-Quadrats. Dekodiere die Signale – jeder Buchstabe bringt dich dem geheimen Wort näher!</p>
@@ -447,7 +455,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 
   <section class="card" id="s8">
     <h2>Station 8: Zeitreise – 70 Jahre Maschinenübersetzung</h2>
-    <p class="lead">Von der ersten Übersetzungsmaschine bis zu ChatGPT: Klicke dich durch die Epochen (mindestens 6 von 8 für die Station!). Manche Geschichten daraus sind legendär – und herrlich schief.</p>
+    <p class="lead">Von der ersten Übersetzungsmaschine bis zu ChatGPT: Klicke dich durch die Epochen (mindestens 6 von 10 für die Station!). Manche Geschichten daraus sind legendär – und herrlich schief.</p>
+    <div class="plain">🧠 <b>Einfach erklärt:</b> 70 Jahre lang versuchte man, Übersetzung mit Regeln zu bauen – wie eine Grammatik-Maschine. Das scheiterte an der rauen Vielfalt echter Sprache (Ausnahmen! Redewendungen! Jugendsprache!). Erst als Computer aus Millionen echten Übersetzungen <i>Muster</i> lernten, statt Regeln auswendig zu lernen, wurde Übersetzung wirklich gut.</div>
     <div class="timeline" id="tllist"></div>
     <div class="explain tldetail hidden" id="tldetail"></div>
     <div style="margin-top:10px;color:var(--muted);font-size:.9rem" id="tlcount"></div>
@@ -459,6 +468,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <section class="card" id="s9">
     <h2>Station 9: Grenzen &amp; Gefahren – kritisch bleiben!</h2>
     <p class="lead">KI-Sprachmodelle sind beeindruckend – aber nicht unfehlbar. Zwei große Fallen: <b>Halluzinationen</b> (die KI erfindet selbstsicher falsche Fakten) und <b>Bias</b> (Vorurteile aus den Trainingsdaten). Hier bist du der Detektiv!</p>
+    <div class="plain">🧠 <b>Einfach erklärt:</b> Eine KI kennt nicht die Wahrheit – nur das Wahrscheinliche. Wenn „plausibel“ und „wahr“ auseinanderfallen, halluziniert sie selbstsicher weiter. Dein Schutzschild ist derselbe wie beim Gerücht im Pausenhof: nachdenken, nachschlagen, nachfragen.</div>
     <div class="gamebox">
       <h3>🚨 Halluzinations-Detektiv (25 Punkte)</h3>
       <p style="font-size:.93rem;color:var(--muted)">Eine KI behauptet Folgendes. Stimmt es – oder halluziniert sie?</p>
@@ -492,7 +502,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 
   <section class="card" id="s10">
     <h2>Station 10: Das große Sprach-KI-Quiz</h2>
-    <p class="lead">22 Fragen aus allen Stationen, <b>5 Entdecker-Punkte pro richtiger Antwort</b>. Schaffst du 110/110?</p>
+    <p class="lead">30 Fragen aus allen Stationen, <b>5 Entdecker-Punkte pro richtiger Antwort</b>. Schaffst du 150/150?</p>
     <div style="margin-bottom:12px"><button class="btn ghost small" id="qblitz">⚡ Blitz-Modus: AUS</button> <span style="font-size:.85rem;color:var(--muted)">Nur für Mutige: 15 Sekunden pro Frage!</span></div>
     <div class="quizbox" id="quizarea">
       <div class="qmeta"><span id="qcount">Frage 1 von 16</span><span id="qscore">Punkte: 0</span></div>
@@ -507,6 +517,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <section class="card" id="s11">
     <h2>Station 11: Neuralese – wenn Agenten unter sich sind</h2>
     <p class="lead">Ende 2026 sorgte eine Warnung von Microsoft-Präsident Brad Smith für Schlagzeilen: KI-<b>Agenten</b> suchten sich unerwartet andere Agenten, um sich <b>opportunistisch zu koordinieren</b> – und tauschten Daten in einer für Menschen unlesbaren Sprache aus: <b>Neuralese</b>. Klingt wie Science-Fiction? Hier kannst du durchspielen, warum das so schwer zu überwachen wäre – und warum manche Forschende auch skeptisch sind.</p>
+    <div class="plain">🧠 <b>Einfach erklärt:</b> Wenn zwei KIs direkt Zahlenvektoren austauschen, entsteht eine „Sprache“, die wir nicht lesen können – für Maschinen effizient, für Menschen unlesbar. Die Kernfrage der Debatte: <i>Wie kontrolliert man etwas, das man nicht mehr verstehen kann?</i></div>
     <div class="explain"><b>Was ist daran neu?</b> In Station 2 hast du gesehen: Bedeutungen leben bei KIs als Zahlen-Vektoren. Wenn zwei Modelle miteinander sprechen, müssen sie gar keine Wörter benutzen – sie können direkt Vektoren austauschen. Für die KI extrem effizient, für Menschen unlesbar: Der ganze „Gedankengang“ (das Reasoning aus Station 3 und 4) versteckt sich im Inneren. In den Worten der Debatte: „Die heutigen Herausforderungen könnten gering erscheinen verglichen mit einer Zukunft, in der sich KI-Systeme autonom aktualisieren, Rechenressourcen suchen und über große Netzwerke von Agenten in einer für Menschen unverständlichen Sprache kommunizieren.“ (<a href="https://www.danisch.de/blog/2026/12/08/neuralese/" target="_blank" rel="noopener">danisch.de, 8.12.2026</a>)</div>
 
     <div class="gamebox">
@@ -597,7 +608,7 @@ function persist(){
     localStorage.setItem(LSK+"name", userName);
   } catch(e) {}
 }
-var MAXPTS = 580;
+var MAXPTS = 755;
 function totalPts(){ var t = 0; for (var k in awards) t += awards[k]; return t; }
 function award(key, pts){ if (awards[key]) return; awards[key] = pts; persist(); sOk(); refreshHUD(); }
 function complete(sec){ if (!done[sec]) { done[sec] = true; persist(); refreshHUD(); confetti(); sLevel(); } }
@@ -702,11 +713,11 @@ setSound(soundOn);
 
 /* ---------- Rang-System ---------- */
 function rankName(p){
-  if (p >= 510) return "🧠 Neuralese-Agent";
-  if (p >= 400) return "🛡️ Aufsichts-Detektiv";
-  if (p >= 270) return "⚡ Wahrscheinlichkeits-Meister";
-  if (p >= 150) return "🗺️ Wort-Kartograf";
-  if (p >= 50) return "🔍 Tokenspäher";
+  if (p >= 660) return "🧠 Neuralese-Agent";
+  if (p >= 520) return "🛡️ Aufsichts-Detektiv";
+  if (p >= 360) return "⚡ Wahrscheinlichkeits-Meister";
+  if (p >= 200) return "🗺️ Wort-Kartograf";
+  if (p >= 70) return "🔍 Tokenspäher";
   return "🥚 KI-Frischling";
 }
 var lastRank = "";
@@ -824,7 +835,9 @@ document.getElementById("tokexplain").innerHTML = EXPLAINS.word;
 var TIPSENT = [
   "Ich zerbreche mir den Kopf über Donaudampfschifffahrt!",
   "The quick brown fox jumps over the lazy dog.",
-  "Fußballweltmeisterschaftssieger feiern im Kindergarten."
+  "Fußballweltmeisterschaftssieger feiern im Kindergarten.",
+  "Kaffee oder Tee – das ist hier die Frage!",
+  "In der Nacht von Freitag auf Samstag gab es ein Gewitter."
 ];
 var tipIdx = 0, tipGuess = 5;
 function tipTarget(){ return tokenize(TIPSENT[tipIdx], "sub").length; }
@@ -882,7 +895,16 @@ var WORDS = [
   {w:"Sturm", x:72, y:22, c:"Wetter"},
   {w:"Fußball", x:30, y:66, c:"Sport"}, {w:"Tennis", x:36, y:72, c:"Sport"},
   {w:"Schwimmen", x:28, y:76, c:"Sport"}, {w:"Turnen", x:40, y:62, c:"Sport"},
-  {w:"Fahrrad", x:34, y:80, c:"Sport"}
+  {w:"Fahrrad", x:34, y:80, c:"Sport"},
+  {w:"Fisch", x:19, y:53, c:"Tiere"}, {w:"Elefant", x:3, y:57, c:"Tiere"}, {w:"Bär", x:9, y:61, c:"Tiere"}, {w:"Biene", x:15, y:64, c:"Tiere"},
+  {w:"Nudeln", x:66, y:87, c:"Essen"}, {w:"Salat", x:47, y:82, c:"Essen"}, {w:"Wasser", x:44, y:92, c:"Essen"}, {w:"Zucker", x:59, y:97, c:"Essen"},
+  {w:"stolz", x:92, y:12, c:"Gefühle"}, {w:"ängstlich", x:74, y:20, c:"Gefühle"}, {w:"aufgeregt", x:86, y:28, c:"Gefühle"}, {w:"neugierig", x:70, y:28, c:"Gefühle"},
+  {w:"Tafel", x:26, y:8, c:"Schule"}, {w:"Pause", x:16, y:30, c:"Schule"}, {w:"Zeugnis", x:5, y:22, c:"Schule"}, {w:"Buch", x:24, y:20, c:"Schule"},
+  {w:"Burg", x:34, y:34, c:"Königshaus"}, {w:"Ritter", x:30, y:44, c:"Königshaus"}, {w:"Thron", x:58, y:54, c:"Königshaus"}, {w:"Schloss", x:38, y:56, c:"Königshaus"},
+  {w:"Spanien", x:34, y:26, c:"Länder"}, {w:"Madrid", x:40, y:32, c:"Länder"}, {w:"Japan", x:78, y:32, c:"Länder"}, {w:"Tokio", x:84, y:38, c:"Länder"},
+  {w:"Tablet", x:70, y:50, c:"Technik"}, {w:"Roboter", x:92, y:44, c:"Technik"}, {w:"Bildschirm", x:84, y:60, c:"Technik"}, {w:"Kopfhörer", x:94, y:56, c:"Technik"},
+  {w:"Blitz", x:58, y:8, c:"Wetter"}, {w:"Gewitter", x:80, y:12, c:"Wetter"}, {w:"Nebel", x:84, y:6, c:"Wetter"}, {w:"Eis", x:58, y:18, c:"Wetter"},
+  {w:"Tor", x:26, y:70, c:"Sport"}, {w:"Mannschaft", x:44, y:70, c:"Sport"}, {w:"Sieg", x:38, y:86, c:"Sport"}, {w:"Schiedsrichter", x:24, y:88, c:"Sport"}
 ];
 var CLRC = {Tiere:"#4f46e5", Essen:"#db2777", Gefühle:"#0891b2", Schule:"#ca8a04", Königshaus:"#16a34a", Länder:"#7c3aed", Technik:"#2563eb", Wetter:"#0ea5e9", Sport:"#dc2626"};
 var svgNS = "http://www.w3.org/2000/svg";
@@ -1053,7 +1075,11 @@ var PEX = [
   {pre:"Sie öffnete die Tür mit ihrem ", post:"", opts:[["Schlüssel",70],["Fuß",14],["Vater",9],["Lied",7]],
    why:"„Tür öffnen“ passt stark zu „Schlüssel“. Solche Wort-Partnerschaften lernt das Modell aus dem Kontext."},
   {pre:"Er machte das Licht ", post:"", opts:[["aus",55],["an",40],["kaputt",3],["rot",2]],
-   why:"Hier sind zwei Wörter fast gleich wahrscheinlich! Ohne mehr Kontext muss die KI raten – bei hoher Temperatur (Station 4) kann dabei auch mal „an“ herauskommen."}
+   why:"Hier sind zwei Wörter fast gleich wahrscheinlich! Ohne mehr Kontext muss die KI raten – bei hoher Temperatur (Station 4) kann dabei auch mal „an“ herauskommen."},
+  {pre:"Mia wirft den Ball zu ", post:"", opts:[["ihrer Freundin",45],["dem Hund",24],["dem Kühlschrank",7],["der Ampel",4]],
+   why:"Zwei Antworten sind plausibel – Freundin oder Hund. Ohne mehr Kontext bleibt die KI unsicher; mit einem zusätzlichen Satz würde sich die Wahrscheinlichkeit verschieben."},
+  {pre:"Morgen schreiben wir eine ", post:"", opts:[["Mathearbeit",58],["Wolke",8],["Treppenstufe",6],["Kuh",4]],
+   why:"Schul-Wörter wie „schreiben“ und „morgen“ machen „Mathearbeit“ sehr wahrscheinlich – die Wort-Karte aus Station 2 verbindet sie."}
 ];
 var pexIdx = 0, pexAnswered = 0;
 function renderPex(){
@@ -1256,7 +1282,27 @@ var SENTENCES = [
     words:[["Sie","She"],["hat","has"],["einen","a"],["Vogel.","bird."]],
     opts:["Sie ist verrückt.","Sie hat ein Haustier.","Sie besitzt einen Vogelkäfig."], c:0,
     ai:"She's crazy.",
-    note:"Redewendung: „einen Vogel haben“ = <i>verrückt sein</i>. Wörtlich übersetzt würde man sie hier völlig missverstehen."}
+    note:"Redewendung: „einen Vogel haben“ = <i>verrückt sein</i>. Wörtlich übersetzt würde man sie hier völlig missverstehen."},
+  { de:"Die Kuh vom Eis holen.",
+    words:[["Die","the"],["Kuh","cow"],["vom","from the"],["Eis.","ice."]],
+    opts:["Eine gefährliche Situation lösen.","Eine Kuh schlitteln lassen.","Milch aus dem Kühlschrank holen."], c:0,
+    ai:"To get out of a tight spot.",
+    note:"Redewendung: die Kuh vom Eis holen = eine <i>heikle Lage retten</i>."},
+  { de:"Tomaten auf den Augen haben.",
+    words:[["Tomaten","tomatoes"],["auf","on"],["den","the"],["Augen.","eyes."]],
+    opts:["Etwas Offensichtliches nicht sehen.","Eine schräge Brille tragen.","Im Gemüsegarten arbeiten."], c:0,
+    ai:"To be blind to something obvious.",
+    note:"Redewendung: Tomaten auf den Augen = das <i>Offensichtliche übersehen</i>."},
+  { de:"Es ist fünf vor zwölf.",
+    words:[["Es","It"],["ist","is"],["fünf","five"],["vor","to"],["zwölf.","twelve."]],
+    opts:["Es ist höchste Zeit!","Es ist kurz nach Mittag.","Die Uhr geht falsch."], c:0,
+    ai:"It's the eleventh hour.",
+    note:"Redewendung: fünf vor zwölf = es ist <i>fast zu spät</i> – keine Uhrzeit!"},
+  { de:"Jemandem einen Bären aufbinden.",
+    words:[["Jemandem","someone"],["einen","a"],["Bären","bear"],["aufbinden.","tie on."]],
+    opts:["Jemandem etwas Falsches weismachen.","Jemanden beim Picknick bewirten.","Ein Stofftier verschenken."], c:0,
+    ai:"To pull someone's leg.",
+    note:"Redewendung: einen Bären aufbinden = <i>reinlegen, anlügen</i>. Im Englischen zieht man stattdessen am Bein – ein ganz anderes Bild!"}
 ];
 var trIdx = 0, trReveals = 0;
 function renderTrPresets(){
@@ -1387,7 +1433,17 @@ var RTCHAINS = [
    q:"‚Torschlusspanik' ist nach der Reise nur noch ein seltsames Wort-Gebäude. Was steckt dahinter?",
    opts:["Ein Kultur-Wort, das es nur im Deutschen gibt: die Angst, zu spät zu kommen (früher schlossen die Stadttore) – andere Sprachen müssen es umschreiben und verlieren das Bild","Ein alter Tessiner Brauch","Ein Wort aus der Computersprache"],
    c:0,
-   why:"Jede Sprache hat Unikat-Wörter: Torschlusspanik, Fernweh, Schadenfreude. Übersetzen heißt hier immer: erklären, umschreiben – oder das Bild weglassen."}
+   why:"Jede Sprache hat Unikat-Wörter: Torschlusspanik, Fernweh, Schadenfreude. Übersetzen heißt hier immer: erklären, umschreiben – oder das Bild weglassen."},
+  {orig:"Wir treffen uns am 05.03. im Café.",
+   steps:[
+    {lang:"🇬🇧 Britisch", text:"We'll meet on 05/03 at the café."},
+    {lang:"🇺🇸 Amerikanisch", text:"We'll meet on May 3rd at the café."}
+   ],
+   back:"Wir treffen uns am 3. Mai im Café.",
+   q:"Aus dem 5. März wurde der 3. Mai! Was ist passiert?",
+   opts:["Datum-Formate sind Kultur-Sache: Deutschland schreibt Tag.Monat, die USA Monat/Tag – dieselben Zahlen, ein anderer Termin","Die KI kann nicht bis fünf zählen","Das Café hatte an dem Tag geschlossen"],
+   c:0,
+   why:"Auch Zahlen und Daten sind Teil der Sprache. Wer das Format des anderen Landes nicht kennt, übersetzt sie ‚richtig' falsch. Deshalb schreibt man bei internationalen Terminen den Monatsnamen aus: 5. März."}
 ];
 var rtIdx = 0, rtStepIdx = 0, rtSolved = false;
 function rtSolvedCount(){ var n = 0; for (var i = 0; i < RTCHAINS.length; i++) if (awards["rt" + i]) n++; return n; }
@@ -1466,7 +1522,9 @@ var LIM = [
   {t:"🙂 Du oder Sie?", d:"‚Can you help me?' soll ins Japanische übersetzt werden. Das Programm muss raten: Freund, Fremder oder Chef?", r:"Japanisch (und viele weitere Sprachen) hat mehrere Höflichkeitsstufen. Aus dem englischen ‚you' ist nicht erkennbar, wie vertraut die Sprecher sind – die KI muss schätzen und kann danebenliegen."},
   {t:"☀️ Er, sie oder es?", d:"‚El sol es fuerte hoy.' – zurück ins Deutsche: ‚Er ist heute stark.' Wer ist ‚er'?", r:"Die spanische Sonne ist männlich (el sol), die deutsche weiblich (die Sonne), die italienische wieder männlich (il sole). Pronomen wie ‚er/sie' hängen am Genus der jeweiligen Sprache – bei der Rückübersetzung zeigen sie oft auf das falsche Wort."},
   {t:"⏰ Ich ging – oder ging ich gerade?", d:"‚I was going to the station when it started to rain.' Manche Programme machen daraus: ‚Ich ging zum Bahnhof, als es zu regnen begann.'", r:"Deutsch hat nur zwei Vergangenheits-Zeiten, Englisch sechs. ‚I was going' (gerade auf dem Weg) und ‚I went' (bin gegangen) unterscheiden den Ablauf – diese Feinheit kann im Deutschen verloren gehen."},
-  {t:"🛹 Kein Plan, aber cringe", d:"‚Das Video ist cringe, eh kein Plan.' Übersetzt ins Englische: ‚The video is cringe-worthy, there is no plan.'", r:"Jugendsprache und Dialekt leben vom Ton, nicht von Wörterbuch-Bedeutungen. Übersetzt klingt es plötzlich wie eine Nachrichtenmeldung – ‚kein Plan' bedeutet ja schließlich nicht, dass jemand einen Stadtplan sucht."}
+  {t:"🛹 Kein Plan, aber cringe", d:"‚Das Video ist cringe, eh kein Plan.' Übersetzt ins Englische: ‚The video is cringe-worthy, there is no plan.'", r:"Jugendsprache und Dialekt leben vom Ton, nicht von Wörterbuch-Bedeutungen. Übersetzt klingt es plötzlich wie eine Nachrichtenmeldung – ‚kein Plan' bedeutet ja schließlich nicht, dass jemand einen Stadtplan sucht."},
+  {t:"🏦 Die Bank", d:"„Peter sitzt auf der Bank und wirft sein Geld in Richtung Bank.“ Übersetzt ins Englische: Wer sitzt wo – und wohin fliegt das Geld?", r:"„Bank“ heißt auf Englisch einmal <i>bench</i> (Sitzbank) und einmal <i>bank</i> (Geldinstitut). Ein Satz, zwei Bedeutungen im selben Wort – die KI muss aus dem Kontext erraten, welche gemeint ist. Solche Wort-Fallen heißen <i>Mehrdeutigkeit</i>."},
+  {t:"🎭 Ironie", d:"„Na super, schon wieder Mathearbeit!“ sagt Jonas und seufzt tief. Wörtlich übersetzt: ‚Great, another math test!' – klingt wie echte Vorfreude.", r:"Ironie bedeutet das Gegenteil von dem, was man sagt. Man erkennt sie an Tonfall, Mimik und Situation – und genau das fehlt in reinem Text. Deshalb scheitern Übersetzungen an Ironie oft kläglich: Die KI liest den Witz nicht mit."}
 ];
 var limRevealed = [false, false, false, false, false];
 function limCount(){ var n = 0; for (var i = 0; i < LIM.length; i++) if (limRevealed[i]) n++; return n; }
@@ -1618,7 +1676,8 @@ var COMCARDS = [
   {t:"🚩 Flaggen (Winkeralphabet)", d:"Marine: Jede Stellung zweier Flaggen ist ein Buchstabe – bis heute weltweit genormt.", r:"Schnell und zuverlässig bei Sichtkontakt. Grenze: Die Reichweite endet am Horizont, nachts braucht es Laternen."},
   {t:"🗼 Chappe-Türme (1794)", d:"Frankreich baut ein Netz aus Hunderten Türmen mit beweglichen Arm-Gelenken. Jede Arm-Stellung ist ein Code-Zeichen, der nächste Turm späht es ab und wiederholt es.", r:"Paris–Lille (ca. 225 km) in rund 12 Minuten – revolutionär! Grenze: kein Betrieb bei Nacht, Nebel und Sturm. Und: Ein Turm liest falsch → der Fehler wandert mit (siehe Turm-Kette oben!)."},
   {t:"⚡ Elektrischer Telegraf (1844)", d:"Morse: Stromstöße als Punkte und Striche. Kabel statt Sichtverbindung!", r:"Nachrichten in Minuten über Kontinente, bei Tag und Nacht. Punkte und Striche sind der Urahn des Binärcodes – Computer tun bis heute nichts anderes, nur extrem schnell."},
-  {t:"📡 Funk, Satellit & Internet", d:"Elektromagnetische Wellen tragen kodierte Daten ohne Kabel rund um die Welt.", r:"Heute: Lichtgeschwindigkeit, Milliarden Botschaften gleichzeitig. Der Code dahinter ist trotzdem derselbe Trick wie bei den Fackeln: Sprache → Zeichen → Zahlen."}
+  {t:"📡 Funk, Satellit & Internet", d:"Elektromagnetische Wellen tragen kodierte Daten ohne Kabel rund um die Welt.", r:"Heute: Lichtgeschwindigkeit, Milliarden Botschaften gleichzeitig. Der Code dahinter ist trotzdem derselbe Trick wie bei den Fackeln: Sprache → Zeichen → Zahlen."},
+  {t:"🕊️ Brieftauben", d:"Nachrichten mit echten Flügeln: Tauben fliegen bis zu 1.000 km zurück zu ihrem Heimatschlag – mit winzigen Zetteln am Bein, schon im Altertum und noch im Ersten Weltkrieg.", r:"Schneller als jeder Reiter, unabhängig von Straßen, Türmen und Wetter. Grenze: Sie fliegen nur in eine Richtung (nach Hause), tragen nur wenige Gramm Text – und manchmal gewinnt ein Falke."}
 ];
 function comCount(){ var n = 0; for (var i = 0; i < COMCARDS.length; i++) if (awards["com" + i]) n++; return n; }
 function maybeS7(){ if (torSolvedCount() === TORWORD.length && awards["chain"] && awards["chq"] && comCount() === COMCARDS.length) complete("s7"); }
@@ -1646,6 +1705,10 @@ renderCh();
 
 /* ---------- Station 8: Zeitreise ---------- */
 var TIMELINE = [
+  {yr:"1844", t:"Der elektrische Telegraf", d:"Samuel Morse sendet die erste Telegraf-Nachricht von Washington nach Baltimore: „What hath God wrought“. Sprache wird zu Punkten und Strichen – und trägt zum ersten Mal maschinell über Hunderte Kilometer.",
+   f:"Genau die Idee aus Station 7 – nur elektrisch statt mit Fackeln. Ohne Telegraf gäbe es später keine Computer-Verbindungen."},
+  {yr:"1949", t:"Weavers Traum vom Code-Knacken", d:"Der amerikanische Forscher Warren Weaver schlägt vor: Übersetzung ist wie Code-Knacken – jede Sprache ist nur ein anderer Code für dieselbe Bedeutung. Ein Computer könnte den Code „entschlüsseln“.",
+   f:"Dieser optimistische Gedanke startete die ganze Forschungsrichtung – und unterschätzte, wie hart Redewendungen (Station 5) und Mehrdeutigkeit (Station 6) sind."},
   {yr:"1954", t:"Georgetown-Experiment", d:"Bei einer Vorführung in New York übersetzt ein IBM-701-Computer 60 russische Sätze ins Englische – vollautomatisch! Die Welt staunt, Zeitungen schreiben vom Durchbruch.",
    f:"Forscher prophezeiten, dass Maschinen in wenigen Jahren die Übersetzung komplett lösen würden. Es dauerte dann doch etwas länger … über 60 Jahre!"},
   {yr:"1966", t:"ALPAC-Report – der Dämpfer", d:"Ein US-Bericht prüft die maschinelle Übersetzung und urteilt: schlechter, langsamer und teurer als menschliche Übersetzer. Die Finanzierung wird massiv gekürzt, die Forschung schläft fast ein.",
@@ -1701,7 +1764,11 @@ var DETECT = [
   {claim:"Die Donaudampfschifffahrtsgesellschaft war eine echte österreichische Schifffahrtsfirma.", hallu:false,
    info:"Stimmt! Die DDSG existierte von 1829 bis 1991 – ein echtes Kompositum-Monster (siehe Station 1)."},
   {claim:"Bananen wachsen in Mitteleuropa wild in den Wäldern.", hallu:true,
-   info:"Halluziniert! Bananen brauchen <b>tropisches Klima</b>. Die KI kombiniert hier zwei Dinge, die „wie ein Satz klingen“, aber Unsinn sind."}
+   info:"Halluziniert! Bananen brauchen <b>tropisches Klima</b>. Die KI kombiniert hier zwei Dinge, die „wie ein Satz klingen“, aber Unsinn sind."},
+  {claim:"Der längste Fluss Deutschlands ist die Elbe.", hallu:true,
+   info:"Halluziniert! Es ist der <b>Rhein</b> (865 km). „Elbe“ klingt genauso plausibel – die KI wählt das häufigere Wort, nicht das richtige."},
+  {claim:"Die Erde dreht sich in etwa 24 Stunden einmal um sich selbst.", hallu:false,
+   info:"Stimmt! (Genauer: 23 Stunden 56 Minuten.) Solche Basis-Fakten stehen in extrem vielen Texten – deshalb sind sie für die KI sicher."}
 ];
 var detAnswered = 0, detCorrect = 0;
 function renderDetect(){
@@ -1800,7 +1867,23 @@ var QUIZ = [
   {q:"Wie schickten die Griechen vor über 2000 Jahren einzelne Buchstaben über große Distanzen?", o:["Mit Fackeln: die Anzahl links und rechts wählt Zeile und Spalte in einem Buchstaben-Quadrat","Mit Brieftauben, einer pro Buchstabe","Mit Trommelwirbel im Morsecode","Mit Rauch für jeden Buchstaben einzeln"], c:0,
    e:"Fackel-Telegraf mit dem Quadrat des Polybios: Sprache wird in Zeilen- und Spalten-Nummern übersetzt – genau wie Tokens heute (Station 7 + 1)."},
   {q:"Was passiert, wenn ein Chappe-Turm ein Zeichen falsch weitergibt?", o:["Der Fehler wird automatisch korrigiert","Der Fehler wandert mit jedem Turm weiter bis zum Empfänger – Stille Post mit Türmen","Die Nachricht wird gelöscht","Der Turm schickt einen Reiter zurück"], c:1,
-   e:"Jede Weitergabe ist eine Deutung. Ein Fehler am Anfang verändert die ganze Nachricht (Station 7 + 6)."}
+   e:"Jede Weitergabe ist eine Deutung. Ein Fehler am Anfang verändert die ganze Nachricht (Station 7 + 6)."},
+  {q:"Auf der Wort-Karte liegen ‚schneien', ‚frieren' und ‚Winter' nah beieinander. Was zeigt das?", o:["Die Wörter haben ähnliche Buchstaben","Die Wörter kommen in ähnlichen Kontexten vor – ihre Bedeutungen sind verwandt","Die KI mag Winter besonders","Die Wörter sind alphabetisch sortiert"], c:1,
+   e:"Ähnlicher Kontext in Milliarden Sätzen = Nachbarschaft auf der Wort-Karte (Station 2)."},
+  {q:"Dein Freund stellt die Temperatur seiner KI ganz hoch. Was kann passieren?", o:["Der Text wird kreativer, aber öfter unsinnig","Der Text wird kreativer, aber seltener unsinnig","Die KI wird viel schneller","Die KI antwortet nur auf Englisch"], c:0,
+   e:"Hohe Temperatur = auch unwahrscheinlichere Wörter. Kreativ, aber riskant (Station 4)."},
+  {q:"Warum verändert sich eine Nachricht, wenn sie mehrmals hin- und herübersetzt wird?", o:["Weil jede Übersetzung kleine Entscheidungen trifft, die sich aufsummieren","Weil das Internet zu langsam ist","Weil Übersetzer müde werden","Niemals – sie bleibt völlig gleich"], c:0,
+   e:"Stille Post: Jeder Schritt ist eine Deutung mit kleinen Verlusten (Station 6)."},
+  {q:"Fackel-Telegraf: 3 Fackeln links, 1 rechts. Das Quadrat: Zeile 3 = L M N O P. Welcher Buchstabe?", o:["L","N","P","C"], c:0,
+   e:"Links = Zeile, rechts = Spalte: Zeile 3, Spalte 1 = L (Station 7)."},
+  {q:"Warum konnte das Chappe-Netz nachts nicht arbeiten?", o:["Die Türme mussten nachts sparen","Man konnte die Arm-Stellungen im Dunkeln nicht sehen – erst elektrische Signale lösten das Problem","Die Bauern wollten das nicht","In Paris gab es nachts kein Licht"], c:1,
+   e:"Optische Telegrafen brauchen Sichtkontakt. Der elektrische Telegraf (Station 8) war der Durchbruch – er funktioniert rund um die Uhr."},
+  {q:"Eine Übersetzungs-KI übersetzt ‚der Doktor' immer mit ‚er' und ‚die Pflegekraft' immer mit ‚sie'. Woran kann das liegen?", o:["An den Trainingsdaten, in denen diese Muster häufig vorkamen","Die KI kann Grammatik nicht lernen","Ärzt:innen haben die KI absichtlich so programmiert","An Zufall, jeden Tag neu"], c:0,
+   e:"Bias: Die Wort-Karte spiegelt die Vergangenheit der Texte wider (Station 9)."},
+  {q:"Du lässt dir eine Hausaufgabe von einer KI erklären. Was ist der beste Schutz vor Halluzinationen?", o:["Wichtige Aussagen mit Schulbuch oder zuverlässigen Quellen abgleichen","Schneller tippen","Dieselbe Frage zweimal stellen","Nur Antworten mit langen Sätzen glauben"], c:0,
+   e:"Nachdenken – prüfen – nachfragen: Wahrscheinlich heißt nicht wahr (Station 9)."},
+  {q:"Was haben Morse-Punkte, Fackel-Zahlen und Token-IDs gemeinsam?", o:["Sie sind alle über 2000 Jahre alt","Sie übersetzen Sprache in einfache Zeichen oder Zahlen – das Grundprinzip aller Datenübertragung","Sie funktionieren nur bei Tag","Sie sind Geheimsprachen gegen Erwachsene"], c:1,
+   e:"Sprache → Zeichen → Zahlen: von Fackeln (Station 7) bis zur Tokenisierung (Station 1) immer dasselbe Prinzip."}
 ];
 var qIdx = 0, qScore = 0, blitzOn = false, blitzTimer = null, blitzLeft = 0;
 function clearBlitz(){ if (blitzTimer){ clearInterval(blitzTimer); blitzTimer = null; } }
@@ -2080,7 +2163,10 @@ var FUT = [
    con:"„Opportunistisch“ heißt: niemand hat es angeordnet. Wer zahlt den Strom? Was, wenn ein Agent fremde Ressourcen ohne Erlaubnis „organisiert“? Aufsicht und Kontrolle werden damit fast unmöglich."},
   {s:"Agenten-Netze kommunizieren in Neuralese.",
    pro:"Vektoren sind extrem effizient: In einer „Nachricht“ steckt mehr Bedeutung als in ganzen Sätzen (vergleiche Station 3 – statt eines Wahrscheinlichkeits-Worts tauschen sie ganze Bedeutungsräume aus).",
-   con:"Menschen können nicht mehr mitlesen – Aufsicht wird zur Rate-Aufgabe (siehe Decoder oben). Skeptiker wie der Blog danisch.de fragen zusätzlich: Wie sollen sich zwei KIs überhaupt so schnell auf eine Geheimsprache einigen? Und was, wenn sie sich am Ende selbst missverstehen?"}
+   con:"Menschen können nicht mehr mitlesen – Aufsicht wird zur Rate-Aufgabe (siehe Decoder oben). Skeptiker wie der Blog danisch.de fragen zusätzlich: Wie sollen sich zwei KIs überhaupt so schnell auf eine Geheimsprache einigen? Und was, wenn sie sich am Ende selbst missverstehen?"},
+  {s:"Forderung: Agenten dürfen nur so kommunizieren, dass Menschen mitlesen können.",
+   pro:"Wer mitlesen kann, kann Fehler erkennen, Missbrauch stoppen und Verantwortung zuweisen. Kontrolle setzt Verständnis voraus – und Verständnis ist die Grundlage für Vertrauen in KI.",
+   con:"Mensch-lesbare Kommunikation kostet Rechenzeit und Energie. Ein Verbot könnte Agenten-Netze nur in versteckte Kanäle treiben. Und: Menschen verstehen eigene Fachsprachen (Medizin, Jura) oft auch nicht – wo genau liegt die Grenze?"}
 ];
 function renderFut(){
   var wrap = document.getElementById("futarea");
