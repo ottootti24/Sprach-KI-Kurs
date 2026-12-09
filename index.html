@@ -146,6 +146,8 @@ body.dark .trbox.ai h3{color:#86efac}
 .rtlang{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px;letter-spacing:.03em}
 .rtback{border:2px dashed var(--accent2);background:var(--chip4)}
 .limcard{border:2px solid var(--border);border-radius:12px;padding:14px 18px;margin-top:12px}
+.sqgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:430px;margin:12px 0}
+.sqcell{background:var(--chip2);border:2px solid var(--border);border-radius:8px;padding:9px 0;text-align:center;font-weight:700}
 .timeline{position:relative;margin-top:16px;padding-left:26px}
 .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:4px;background:linear-gradient(var(--accent),var(--accent2));border-radius:99px}
 .tl-item{position:relative;margin-bottom:12px}
@@ -222,7 +224,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
       <span id="rank" class="rankchip">🥚 KI-Frischling</span>
     </div>
     <div class="progress" style="background:transparent;padding:6px 0 0">
-      <span class="modchip" id="c1">1 Tokens</span><span class="modchip" id="c2">2 Wort-Karte</span><span class="modchip" id="c3">3 Nächstes Wort</span><span class="modchip" id="c4">4 Generator</span><span class="modchip" id="c5">5 Übersetzung</span><span class="modchip" id="c6">6 Falle</span><span class="modchip" id="c7">7 Zeitreise</span><span class="modchip" id="c8">8 Grenzen</span><span class="modchip" id="c9">9 Quiz</span><span class="modchip" id="c10">10 Neuralese</span>
+      <span class="modchip" id="c1">1 Tokens</span><span class="modchip" id="c2">2 Wort-Karte</span><span class="modchip" id="c3">3 Nächstes Wort</span><span class="modchip" id="c4">4 Generator</span><span class="modchip" id="c5">5 Übersetzung</span><span class="modchip" id="c6">6 Falle</span><span class="modchip" id="c7">7 Signale</span><span class="modchip" id="c8">8 Zeitreise</span><span class="modchip" id="c9">9 Grenzen</span><span class="modchip" id="c10">10 Quiz</span><span class="modchip" id="c11">11 Neuralese</span>
     </div>
   </div>
 </header>
@@ -234,10 +236,11 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   <button data-sec="s4">4 · Generator</button>
   <button data-sec="s5">5 · Übersetzung</button>
   <button data-sec="s6">6 · Falle</button>
-  <button data-sec="s7">7 · Zeitreise</button>
-  <button data-sec="s8">8 · Grenzen</button>
-  <button data-sec="s9">9 · Quiz</button>
-  <button data-sec="s10">10 · Neuralese</button>
+  <button data-sec="s7">7 · Signale</button>
+  <button data-sec="s8">8 · Zeitreise</button>
+  <button data-sec="s9">9 · Grenzen</button>
+  <button data-sec="s10">10 · Quiz</button>
+  <button data-sec="s11">11 · Neuralese</button>
   <button data-sec="urkunde">🏆 Urkunde</button>
   <button data-sec="glossar">📖 Glossar</button>
 </nav>
@@ -406,7 +409,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
       <div id="limlist"></div>
     </div>
     <div class="explain">
-      <b>Warum ist das wichtig?</b> Übersetzen ist nie nur Wort-Austausch, sondern immer <b>Entscheiden</b>: Welche der zwei Deutungen? Wie höflich muss es klingen? Welches Bild bleibt erhalten? Moderne KI trifft diese Entscheidungen meist geschickter als die Regelwerke von früher (Station 7) – aber wenn zwei Deutungen gleich wahrscheinlich sind (Station 3!), muss sie trotzdem raten. Und für Sprachen mit wenig Text im Internet sind die Fallen besonders groß.
+      <b>Warum ist das wichtig?</b> Übersetzen ist nie nur Wort-Austausch, sondern immer <b>Entscheiden</b>: Welche der zwei Deutungen? Wie höflich muss es klingen? Welches Bild bleibt erhalten? Moderne KI trifft diese Entscheidungen meist geschickter als die Regelwerke von früher (Station 8) – aber wenn zwei Deutungen gleich wahrscheinlich sind (Station 3!), muss sie trotzdem raten. Und für Sprachen mit wenig Text im Internet sind die Fallen besonders groß.
     </div>
     <details class="tips"><summary>👩‍🏫 Info für Lehrkräfte</summary>
       Ablauf: Stille-Post-Ketten Schritt für Schritt durchklicken – die Klasse wettet vor jedem Schritt, was sich verändert. Die Wackel-Fälle eignen sich als Diskussionsstarter (je 3–4 Minuten). Erweiterung: Schüler:innen testen dieselben Sätze in echten Übersetzungsprogrammen (Hausaufgabe mit Gerät) und vergleichen mit den Simulationen. Bewertung: +10 Punkte pro gelöster Kette, +5 pro Wackel-Fall.
@@ -414,7 +417,36 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   </section>
 
   <section class="card" id="s7">
-    <h2>Station 7: Zeitreise – 70 Jahre Maschinenübersetzung</h2>
+    <h2>Station 7: Fackeln, Flaggen &amp; Türme – Signale über große Distanzen</h2>
+    <p class="lead">Lange vor Computern mussten Menschen Nachrichten über viele Kilometer schicken: mit Rauch, Fackeln, Flaggen und Türmen mit beweglichen Zeichen. Alle diese Erfindungen machen dasselbe wie eine Sprach-KI: Sie <b>verwandeln Sprache in Zeichen-Codes</b>, die man über die Entfernung übertragen kann – und sie haben alle ihre Grenzen.</p>
+    <div class="gamebox">
+      <h3>🔥 Fackel-Telegraf: das Quadrat des Polybios (25 Punkte)</h3>
+      <p style="font-size:.93rem;color:var(--muted)">Vor über 2000 Jahren: Die Anzahl der Fackeln links und rechts wählt Zeile und Spalte eines Buchstaben-Quadrats. Dekodiere die Signale – jeder Buchstabe bringt dich dem geheimen Wort näher!</p>
+      <div class="sqgrid" id="sqgrid"></div>
+      <div id="torarea"></div>
+      <div style="color:var(--muted);font-size:.9rem;margin-top:8px" id="torcount"></div>
+    </div>
+    <div class="gamebox">
+      <h3>🗼 Turm-Kette: Der optische Telegraf von Chappe (15 Punkte)</h3>
+      <p style="font-size:.93rem;color:var(--muted)">1794, Frankreich: Türme mit beweglichen Armen stehen im Sichtabstand und geben Nachrichten von Turm zu Turm weiter. Bring die Botschaft von Paris nach Lille (rund 225 km) – und achte genau darauf, was unten ankommt!</p>
+      <div id="charea"></div>
+      <div style="margin-top:14px"><button class="btn" id="chbtn">🗼 An nächsten Turm weitergeben</button> <span style="color:var(--muted);font-size:.9rem;margin-left:10px" id="chcount"></span></div>
+    </div>
+    <div class="gamebox">
+      <h3>📜 Die Komm-Karte: 4000 Jahre Fern-Nachrichten (30 Punkte)</h3>
+      <p style="font-size:.93rem;color:var(--muted)">Sechs Etappen von Rauchzeichen bis zum Satelliten. Überlege bei jeder: Welchen Code benutzt sie – und was sind ihre Grenzen?</p>
+      <div id="comlist"></div>
+    </div>
+    <div class="explain">
+      <b>Der große Zusammenhang:</b> Fackel-Quadrat, Flaggen-Alphabet, Chappe-Arme, Morse-Punkte – sie alle übersetzen Sprache in kleine Zeichen-Einheiten mit Nummern. Genau das macht Station 1 (Tokenisierung) mit Text. Und sie hatten dasselbe Problem wie KI-Übersetzer heute: Jede Übertragung kann etwas verlieren (Station 6), und je einfacher der Code, desto weniger kann man sagen. Der Computer hat die Fern-Kommunikation nicht erfunden – er hat sie millionenfach beschleunigt.
+    </div>
+    <details class="tips"><summary>👩‍🏫 Info für Lehrkräfte</summary>
+      Ablauf: Das Polybios-Quadrat zuerst an der Tafel nachbauen (Kreidegitter), zwei Schüler:innen als Fackel-Türme einsetzen. Die Turm-Kette lässt sich als Stille-Post-Variante im Klassenzimmer spielen: Flüstern = Nebel. Die Komm-Karte eignet sich als Abschlussaufgabe: eine eigene Code-Erfindung für die Schulwand entwerfen. Bewertung: +5 pro Buchstabe, +10 Kette, +5 Frage, +5 pro Karte.
+    </details>
+  </section>
+
+  <section class="card" id="s8">
+    <h2>Station 8: Zeitreise – 70 Jahre Maschinenübersetzung</h2>
     <p class="lead">Von der ersten Übersetzungsmaschine bis zu ChatGPT: Klicke dich durch die Epochen (mindestens 6 von 8 für die Station!). Manche Geschichten daraus sind legendär – und herrlich schief.</p>
     <div class="timeline" id="tllist"></div>
     <div class="explain tldetail hidden" id="tldetail"></div>
@@ -424,8 +456,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
     </details>
   </section>
 
-  <section class="card" id="s8">
-    <h2>Station 8: Grenzen &amp; Gefahren – kritisch bleiben!</h2>
+  <section class="card" id="s9">
+    <h2>Station 9: Grenzen &amp; Gefahren – kritisch bleiben!</h2>
     <p class="lead">KI-Sprachmodelle sind beeindruckend – aber nicht unfehlbar. Zwei große Fallen: <b>Halluzinationen</b> (die KI erfindet selbstsicher falsche Fakten) und <b>Bias</b> (Vorurteile aus den Trainingsdaten). Hier bist du der Detektiv!</p>
     <div class="gamebox">
       <h3>🚨 Halluzinations-Detektiv (25 Punkte)</h3>
@@ -458,9 +490,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
     </details>
   </section>
 
-  <section class="card" id="s9">
-    <h2>Station 9: Das große Sprach-KI-Quiz</h2>
-    <p class="lead">20 Fragen aus allen Stationen, <b>5 Entdecker-Punkte pro richtiger Antwort</b>. Schaffst du 100/100?</p>
+  <section class="card" id="s10">
+    <h2>Station 10: Das große Sprach-KI-Quiz</h2>
+    <p class="lead">22 Fragen aus allen Stationen, <b>5 Entdecker-Punkte pro richtiger Antwort</b>. Schaffst du 110/110?</p>
     <div style="margin-bottom:12px"><button class="btn ghost small" id="qblitz">⚡ Blitz-Modus: AUS</button> <span style="font-size:.85rem;color:var(--muted)">Nur für Mutige: 15 Sekunden pro Frage!</span></div>
     <div class="quizbox" id="quizarea">
       <div class="qmeta"><span id="qcount">Frage 1 von 16</span><span id="qscore">Punkte: 0</span></div>
@@ -472,8 +504,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
     </div>
   </section>
 
-  <section class="card" id="s10">
-    <h2>Station 10: Neuralese – wenn Agenten unter sich sind</h2>
+  <section class="card" id="s11">
+    <h2>Station 11: Neuralese – wenn Agenten unter sich sind</h2>
     <p class="lead">Ende 2026 sorgte eine Warnung von Microsoft-Präsident Brad Smith für Schlagzeilen: KI-<b>Agenten</b> suchten sich unerwartet andere Agenten, um sich <b>opportunistisch zu koordinieren</b> – und tauschten Daten in einer für Menschen unlesbaren Sprache aus: <b>Neuralese</b>. Klingt wie Science-Fiction? Hier kannst du durchspielen, warum das so schwer zu überwachen wäre – und warum manche Forschende auch skeptisch sind.</p>
     <div class="explain"><b>Was ist daran neu?</b> In Station 2 hast du gesehen: Bedeutungen leben bei KIs als Zahlen-Vektoren. Wenn zwei Modelle miteinander sprechen, müssen sie gar keine Wörter benutzen – sie können direkt Vektoren austauschen. Für die KI extrem effizient, für Menschen unlesbar: Der ganze „Gedankengang“ (das Reasoning aus Station 3 und 4) versteckt sich im Inneren. In den Worten der Debatte: „Die heutigen Herausforderungen könnten gering erscheinen verglichen mit einer Zukunft, in der sich KI-Systeme autonom aktualisieren, Rechenressourcen suchen und über große Netzwerke von Agenten in einer für Menschen unverständlichen Sprache kommunizieren.“ (<a href="https://www.danisch.de/blog/2026/12/08/neuralese/" target="_blank" rel="noopener">danisch.de, 8.12.2026</a>)</div>
 
@@ -513,8 +545,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 
   <section class="card" id="urkunde">
     <h2>🏆 Deine Entdecker-Urkunde</h2>
-    <p class="lead">Schaffe alle 10 Stationen und trage deinen Namen ein – dann gehört dir diese Urkunde (ausdrucken erlaubt!).</p>
-    <div id="urklock" class="explain">🔒 <b>Noch verschlossen.</b> Erledige alle 10 Stationen, um deine Urkunde zu erhalten. Aktueller Stand: <span id="urkprog"></span></div>
+    <p class="lead">Schaffe alle 11 Stationen und trage deinen Namen ein – dann gehört dir diese Urkunde (ausdrucken erlaubt!).</p>
+    <div id="urklock" class="explain">🔒 <b>Noch verschlossen.</b> Erledige alle 11 Stationen, um deine Urkunde zu erhalten. Aktueller Stand: <span id="urkprog"></span></div>
     <div id="urkform" class="hidden">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <input type="text" id="urname" placeholder="Dein Name …" style="max-width:320px">
@@ -523,7 +555,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
       <div id="certcard" style="margin-top:20px">
         <h3>Urkunde</h3>
         <div class="cname" id="certname">Dein Name</div>
-        <p>hat im <b>Sprach-KI Entdeckerlab</b><br>alle 10 Stationen erfolgreich erforscht</p>
+        <p>hat im <b>Sprach-KI Entdeckerlab</b><br>alle 11 Stationen erfolgreich erforscht</p>
         <div class="cline"></div>
         <p id="certpts"></p>
         <p id="certdate" style="font-size:.85rem;color:var(--muted)"></p>
@@ -544,7 +576,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 "use strict";
 
 var LSK = "sprachki2_";
-var done = {s1:false,s2:false,s3:false,s4:false,s5:false,s6:false,s7:false,s8:false,s9:false,s10:false};
+var done = {s1:false,s2:false,s3:false,s4:false,s5:false,s6:false,s7:false,s8:false,s9:false,s10:false,s11:false};
 var awards = {};
 var quizBest = 0;
 var userName = "";
@@ -565,22 +597,22 @@ function persist(){
     localStorage.setItem(LSK+"name", userName);
   } catch(e) {}
 }
-var MAXPTS = 500;
+var MAXPTS = 580;
 function totalPts(){ var t = 0; for (var k in awards) t += awards[k]; return t; }
 function award(key, pts){ if (awards[key]) return; awards[key] = pts; persist(); sOk(); refreshHUD(); }
 function complete(sec){ if (!done[sec]) { done[sec] = true; persist(); refreshHUD(); confetti(); sLevel(); } }
 
 function refreshHUD(){
-  var names = ["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10"], n = 0;
-  for (var i = 0; i < 10; i++) if (done[names[i]]) n++;
-  document.getElementById("pbar").style.width = (n/10*100) + "%";
-  document.getElementById("pnum").textContent = n + " / 10";
+  var names = ["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11"], n = 0;
+  for (var i = 0; i < 11; i++) if (done[names[i]]) n++;
+  document.getElementById("pbar").style.width = (n/11*100) + "%";
+  document.getElementById("pnum").textContent = n + " / 11";
   document.getElementById("pts").textContent = totalPts();
-  for (var c = 1; c <= 10; c++) document.getElementById("c"+c).classList.toggle("done", done["s"+c]);
-  var unlocked = n === 10;
+  for (var c = 1; c <= 11; c++) document.getElementById("c"+c).classList.toggle("done", done["s"+c]);
+  var unlocked = n === 11;
   document.getElementById("urklock").classList.toggle("hidden", unlocked);
   document.getElementById("urkform").classList.toggle("hidden", !unlocked);
-  document.getElementById("urkprog").textContent = n + " / 10 Stationen · " + totalPts() + " / " + MAXPTS + " Punkte";
+  document.getElementById("urkprog").textContent = n + " / 11 Stationen · " + totalPts() + " / " + MAXPTS + " Punkte";
   var rk = rankName(totalPts());
   document.getElementById("rank").textContent = rk;
   if (lastRank && rk !== lastRank){ confetti(); sLevel(); }
@@ -670,10 +702,10 @@ setSound(soundOn);
 
 /* ---------- Rang-System ---------- */
 function rankName(p){
-  if (p >= 440) return "🧠 Neuralese-Agent";
-  if (p >= 350) return "🛡️ Aufsichts-Detektiv";
-  if (p >= 230) return "⚡ Wahrscheinlichkeits-Meister";
-  if (p >= 130) return "🗺️ Wort-Kartograf";
+  if (p >= 510) return "🧠 Neuralese-Agent";
+  if (p >= 400) return "🛡️ Aufsichts-Detektiv";
+  if (p >= 270) return "⚡ Wahrscheinlichkeits-Meister";
+  if (p >= 150) return "🗺️ Wort-Kartograf";
   if (p >= 50) return "🔍 Tokenspäher";
   return "🥚 KI-Frischling";
 }
@@ -1460,7 +1492,159 @@ function maybeS6(){ if (rtSolvedCount() === RTCHAINS.length && limCount() === LI
 })();
 renderRT();
 
-/* ---------- Station 7: Zeitreise ---------- */
+/* ---------- Station 7: Fackeln, Flaggen & Türme ---------- */
+var SQLETTERS = ["A","B","C","D","E","F","G","H","I","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
+var TORWORD = ["K","R","I","E","G"];
+var torIdx = 0;
+function torches(n){ var s = ""; for (var i = 0; i < n; i++) s += "🔥"; return s; }
+function torCount(idx){ return [Math.floor(idx/5) + 1, idx%5 + 1]; }
+function torSolvedCount(){ var n = 0; for (var i = 0; i < TORWORD.length; i++) if (awards["to" + i]) n++; return n; }
+function disableBtns(wrap){ var b = wrap.querySelectorAll("button"); for (var i = 0; i < b.length; i++) b[i].disabled = true; }
+(function renderSQ(){
+  var html = "";
+  for (var i = 0; i < SQLETTERS.length; i++) html += '<div class="sqcell">' + SQLETTERS[i] + "</div>";
+  document.getElementById("sqgrid").innerHTML = html;
+})();
+function renderTor(){
+  var html = "";
+  if (torIdx < TORWORD.length){
+    var L = TORWORD[torIdx];
+    var idx = SQLETTERS.indexOf(L);
+    var rc = torCount(idx);
+    html += '<div class="rtstep"><span class="rtlang">Botschaft ' + (torIdx + 1) + " von " + TORWORD.length + "</span>Fackeln: links " + torches(rc[0]) + " (" + rc[0] + ") · rechts " + torches(rc[1]) + " (" + rc[1] + ") – welcher Buchstabe?</div>";
+    html += '<div class="ratingbox" style="display:block;margin-top:14px"><div class="opts" id="toropts"></div><div id="torfeed" style="margin-top:10px;font-weight:600"></div></div>';
+  } else {
+    html += '<div style="padding:12px 16px;background:var(--chip2);border-radius:12px">🏆 Wort entschlüsselt: <b>KRIEG</b> – mit zwei Fackel-Gruppen ließen sich schon vor 2000 Jahren ganze Wörter über Berge und Täler schicken!</div>';
+  }
+  document.getElementById("torarea").innerHTML = html;
+  document.getElementById("torcount").textContent = torSolvedCount() + " / " + TORWORD.length + " Buchstaben entschlüsselt";
+  if (torIdx < TORWORD.length){
+    var L2 = TORWORD[torIdx];
+    var idx2 = SQLETTERS.indexOf(L2);
+    var opts = [L2];
+    var cand = [(idx2 + 1) % 25, (idx2 + 7) % 25, (idx2 + 13) % 25];
+    for (var i = 0; i < cand.length; i++){ if (SQLETTERS[cand[i]] !== L2 && opts.indexOf(SQLETTERS[cand[i]]) < 0) opts.push(SQLETTERS[cand[i]]); }
+    var order = [];
+    for (var j = 0; j < opts.length; j++) order.push(j);
+    order = shuffled(order);
+    var wrap = document.getElementById("toropts");
+    for (var k = 0; k < order.length; k++){
+      (function(letter){
+        var b = document.createElement("button");
+        b.textContent = letter;
+        b.addEventListener("click", function(){
+          if (letter === L2){
+            disableBtns(wrap);
+            this.classList.add("correct");
+            document.getElementById("torfeed").innerHTML = "✅ <b>Richtig!</b> links " + torCount(idx2)[0] + " + rechts " + torCount(idx2)[1] + " = " + letter + " · +5 Punkte";
+            award("to" + torIdx, 5);
+            torIdx++;
+            maybeS7();
+            setTimeout(renderTor, 800);
+          } else {
+            this.classList.add("wrong");
+            document.getElementById("torfeed").innerHTML = "❌ Zähle noch einmal: links = Zeile, rechts = Spalte im Quadrat.";
+          }
+        });
+        wrap.appendChild(b);
+      })(opts[order[k]]);
+    }
+  }
+}
+var CHMSG = "ANGRIFF";
+var CHFAIL = "ANGRIFT";
+var CHWHY = "Jede Weitergabe ist eine Deutung – wie in der Stille Post (Station 6). Ein Fehler am Anfang wandert bis zum Ende. Deshalb gibt es bei echten Systemen Extra-Kontrollen: Wiederholungen, Prüfzeichen, Bestätigungen – im Internet passiert das heute millionenfach pro Sekunde.";
+var CHSIGNALS = ["╱╲│","│╱╲","╲│╱","╱│╲","│╲╱","╲╱│"];
+var CHNAMES = ["Paris (Montmartre)","Turm 1 bei Écouen","Turm 2 bei Clermont","Turm 3 bei Péronne","Turm 4 bei Amiens","Lille"];
+var chStep = 0;
+function renderCh(){
+  var html = '<div class="rtstep"><span class="rtlang">Paris · Nachricht in Code verwandeln</span>„' + CHMSG + "“ wird in Arm-Stellungen übersetzt: " + CHSIGNALS[0] + "</div>";
+  for (var i = 1; i <= chStep && i < CHNAMES.length - 1; i++){
+    html += '<div class="rtstep"><span class="rtlang">' + CHNAMES[i] + " · ⏱️ " + i + " Min.</span>späht das Zeichen " + CHSIGNALS[i] + " ab, liest es – und stellt dieselbe Stellung für den nächsten Turm: " + CHSIGNALS[i] + "</div>";
+  }
+  if (chStep >= CHNAMES.length - 1){
+    html += '<div class="rtstep rtback"><span class="rtlang">Lille · ⏱️ ca. 12 Minuten · Turm 3 hatte Nebel</span>Angekommen: „' + CHFAIL + "“ 😱</div>";
+    if (awards["chq"]){
+      html += '<div style="margin-top:12px;padding:12px 16px;background:var(--chip2);border-radius:12px">💡 ' + CHWHY + "</div>";
+    } else {
+      html += '<div class="ratingbox" style="display:block;margin-top:14px"><h4>🤔 Ein Turm hat ein Zeichen falsch gelesen. Was sagt uns das über Codes?</h4><div class="opts" id="chopts"></div><div id="chfeed" style="margin-top:10px;font-weight:600"></div></div>';
+    }
+  }
+  document.getElementById("charea").innerHTML = html;
+  var btn = document.getElementById("chbtn");
+  if (chStep >= CHNAMES.length - 1){ btn.disabled = true; btn.textContent = "🏁 Angekommen"; }
+  else { btn.disabled = false; btn.textContent = "🗼 Weitergeben (Turm " + chStep + " von " + (CHNAMES.length - 2) + ")"; }
+  document.getElementById("chcount").textContent = "Vergleich: Reiter ca. 30 Stunden · Chappe ca. 12 Minuten · Internet heute ca. 0,02 Sekunden";
+  if (chStep >= CHNAMES.length - 1 && !awards["chq"]){
+    var wrap = document.getElementById("chopts");
+    var opts = ["Der Fehler wandert mit jedem Turm weiter bis zum Ende – jede Weitergabe ist eine Deutung, wie in der Stille Post (Station 6)","Gar nichts, der Fehler verschwindet von selbst","Der Empfänger darf den Text selbst ausdenken"];
+    var order = [];
+    for (var j = 0; j < opts.length; j++) order.push(j);
+    order = shuffled(order);
+    for (var k = 0; k < order.length; k++){
+      (function(oi){
+        var b = document.createElement("button");
+        b.textContent = opts[oi];
+        b.addEventListener("click", function(){
+          disableBtns(wrap);
+          if (oi === 0){
+            this.classList.add("correct");
+            document.getElementById("chfeed").innerHTML = "✅ <b>Genau!</b> +5 Punkte";
+            award("chq", 5);
+            maybeS7();
+            renderCh();
+          } else {
+            this.classList.add("wrong");
+            this.disabled = false;
+            document.getElementById("chfeed").innerHTML = "❌ Denk an die Stille Post aus Station 6!";
+          }
+        });
+        wrap.appendChild(b);
+      })(order[k]);
+    }
+  }
+}
+document.getElementById("chbtn").addEventListener("click", function(){
+  sClick();
+  if (chStep < CHNAMES.length - 1){
+    chStep++;
+    if (chStep === CHNAMES.length - 1){ award("chain", 10); maybeS7(); }
+    renderCh();
+  }
+});
+var COMCARDS = [
+  {t:"💨 Rauchzeichen", d:"Schon Jahrtausende alt: Form und Abstand von Rauchsäulen stehen für vereinbarte Botschaften („Gefahr! Feind kommt!“).", r:"Alarm über viele Kilometer – aber nur ganz wenige verschiedene Botschaften möglich, und Wind und Wetter stören. Der Code ist winzig."},
+  {t:"🔥 Fackel-Telegraf", d:"Griechenland vor über 2000 Jahren: Zwei Fackelgruppen, links 1–5 (Zeile), rechts 1–5 (Spalte) – das Quadrat des Polybios macht daraus jeden Buchstaben.", r:"Der erste Buchstaben-Code für die Ferne: Sprache wird in Zahlen übersetzt – wie Tokens in Station 1! Grenze: Nacht, Nebel, und es geht langsam (Buchstabe für Buchstabe)."},
+  {t:"🚩 Flaggen (Winkeralphabet)", d:"Marine: Jede Stellung zweier Flaggen ist ein Buchstabe – bis heute weltweit genormt.", r:"Schnell und zuverlässig bei Sichtkontakt. Grenze: Die Reichweite endet am Horizont, nachts braucht es Laternen."},
+  {t:"🗼 Chappe-Türme (1794)", d:"Frankreich baut ein Netz aus Hunderten Türmen mit beweglichen Arm-Gelenken. Jede Arm-Stellung ist ein Code-Zeichen, der nächste Turm späht es ab und wiederholt es.", r:"Paris–Lille (ca. 225 km) in rund 12 Minuten – revolutionär! Grenze: kein Betrieb bei Nacht, Nebel und Sturm. Und: Ein Turm liest falsch → der Fehler wandert mit (siehe Turm-Kette oben!)."},
+  {t:"⚡ Elektrischer Telegraf (1844)", d:"Morse: Stromstöße als Punkte und Striche. Kabel statt Sichtverbindung!", r:"Nachrichten in Minuten über Kontinente, bei Tag und Nacht. Punkte und Striche sind der Urahn des Binärcodes – Computer tun bis heute nichts anderes, nur extrem schnell."},
+  {t:"📡 Funk, Satellit & Internet", d:"Elektromagnetische Wellen tragen kodierte Daten ohne Kabel rund um die Welt.", r:"Heute: Lichtgeschwindigkeit, Milliarden Botschaften gleichzeitig. Der Code dahinter ist trotzdem derselbe Trick wie bei den Fackeln: Sprache → Zeichen → Zahlen."}
+];
+function comCount(){ var n = 0; for (var i = 0; i < COMCARDS.length; i++) if (awards["com" + i]) n++; return n; }
+function maybeS7(){ if (torSolvedCount() === TORWORD.length && awards["chain"] && awards["chq"] && comCount() === COMCARDS.length) complete("s7"); }
+(function renderCom(){
+  var html = "";
+  for (var i = 0; i < COMCARDS.length; i++){
+    html += '<div class="limcard"><b>' + COMCARDS[i].t + '</b><p style="margin-top:6px">' + COMCARDS[i].d + '</p>' +
+      '<button class="btn ghost" data-com="' + i + '" style="margin-top:10px">💡 Mehr erfahren (+5 Punkte)</button>' +
+      '<div id="com' + i + '" style="display:none;margin-top:10px">💡 ' + COMCARDS[i].r + '</div></div>';
+  }
+  document.getElementById("comlist").innerHTML = html;
+  var btns = document.querySelectorAll("[data-com]");
+  for (var j = 0; j < btns.length; j++){
+    btns[j].addEventListener("click", function(){
+      var idx = parseInt(this.dataset.com, 10);
+      document.getElementById("com" + idx).style.display = "block";
+      this.disabled = true;
+      if (!awards["com" + idx]) award("com" + idx, 5);
+      maybeS7();
+    });
+  }
+})();
+renderTor();
+renderCh();
+
+/* ---------- Station 8: Zeitreise ---------- */
 var TIMELINE = [
   {yr:"1954", t:"Georgetown-Experiment", d:"Bei einer Vorführung in New York übersetzt ein IBM-701-Computer 60 russische Sätze ins Englische – vollautomatisch! Die Welt staunt, Zeitungen schreiben vom Durchbruch.",
    f:"Forscher prophezeiten, dass Maschinen in wenigen Jahren die Übersetzung komplett lösen würden. Es dauerte dann doch etwas länger … über 60 Jahre!"},
@@ -1498,7 +1682,7 @@ function buildTimeline(){
         var n = 0;
         for (var k = 0; k < TIMELINE.length; k++) if (tlSeen[k]) n++;
         document.getElementById("tlcount").textContent = "Erforscht: " + n + " / " + TIMELINE.length + " (mind. 6 für die Station)";
-        if (n >= 6){ award("timeline", 40); complete("s7"); }
+        if (n >= 6){ award("timeline", 40); complete("s8"); }
       });
       wrap.appendChild(b);
     })(i);
@@ -1506,7 +1690,7 @@ function buildTimeline(){
 }
 buildTimeline();
 
-/* ---------- Station 8: Grenzen ---------- */
+/* ---------- Station 9: Grenzen ---------- */
 var DETECT = [
   {claim:"Die Hauptstadt von Australien ist Sydney.", hallu:true,
    info:"Halluziniert! Australiens Hauptstadt ist <b>Canberra</b>. Die KI wählt das „wahrscheinlichste“ Wort – und Sydney kommt in Texten einfach viel häufiger vor."},
@@ -1566,12 +1750,12 @@ for (var bi = 0; bi < biasBtns.length; bi++){
     document.getElementById("bias" + idx).style.display = "block";
     this.disabled = true;
     biasRevealed[idx] = true;
-    if (biasCount() === 3 && detAnswered === DETECT.length) complete("s8");
+    if (biasCount() === 3 && detAnswered === DETECT.length) complete("s9");
   });
 }
 renderDetect();
 
-/* ---------- Station 9: Quiz ---------- */
+/* ---------- Station 10: Quiz ---------- */
 var QUIZ = [
   {q:"In welcher Form bearbeitet ein Computer einen Satz am Anfang?", o:["Als Tonsignale","Als Tokens mit Nummern (IDs)","Als komplette Sätze","Als Bilder der Buchstaben"], c:1,
    e:"Erst kommt die Tokenisierung: Der Text wird in kleine Stücke zerlegt und jedes Stück bekommt eine Zahlen-ID."},
@@ -1584,35 +1768,39 @@ var QUIZ = [
   {q:"Was macht die „Temperatur“ in einem Sprachmodell?", o:["Sie kühlt den Prozessor","Sie steuert, wie mutig die KI beim Wort-Raten ist","Sie misst die Länge des Textes","Sie regelt die Helligkeit"], c:1,
    e:"Niedrige Temperatur = immer das wahrscheinlichste Wort. Hohe Temperatur = auch unwahrscheinlichere Wörter – kreativer, aber chaotischer (Station 4)."},
   {q:"Was bedeutet „halluzinieren“ bei einer KI?", o:["Die KI schläft ein","Die KI erfindet selbstsicher falsche Fakten","Die KI übersetzt zu langsam","Die KI vergisst den Satz"], c:1,
-   e:"Halluzinationen entstehen, weil die KI wahrscheinliche – nicht wahre – Sätze baut (Station 8)."},
+   e:"Halluzinationen entstehen, weil die KI wahrscheinliche – nicht wahre – Sätze baut (Station 9)."},
   {q:"Womit arbeiteten frühe Übersetzungssysteme (bis in die 1980er)?", o:["Mit von Menschen geschriebenen Regeln und Wörterbüchern","Mit neuronalen Netzen","Mit Wahrscheinlichkeiten aus Parlamentsprotokollen","Mit ChatGPT"], c:0,
-   e:"Regelbasierte Systeme brauchten Linguisten mit riesigen Regelwerken – das scheiterte an Ausnahmen und Redewendungen (Station 7)."},
+   e:"Regelbasierte Systeme brauchten Linguisten mit riesigen Regelwerken – das scheiterte an Ausnahmen und Redewendungen (Station 8)."},
   {q:"Wovon hängt ab, welches Wort ein Sprachmodell als Nächstes wählt?", o:["Nur vom letzten Buchstaben","Von den Wahrscheinlichkeiten im Kontext des bisherigen Textes","Von der Uhrzeit","Vom Browser des Nutzers"], c:1,
    e:"Kontext + gelernte Wahrscheinlichkeiten = nächste-Wort-Vorhersage (Station 3)."},
   {q:"Was war das Georgetown-Experiment 1954?", o:["Der erste Computer überhaupt","Eine Vorführung, bei der ein Computer 60 Sätze automatisch übersetzte","Das erste Videospiel","Die Erfindung des Internets"], c:1,
-   e:"Der Startschuss der maschinellen Übersetzung – mit übertriebenen Erwartungen (Station 7)."},
+   e:"Der Startschuss der maschinellen Übersetzung – mit übertriebenen Erwartungen (Station 8)."},
   {q:"Warum kann eine KI „Donaudampfschifffahrt“ trotzdem „verstehen“?", o:["Sie liest den Sinn der Buchstaben","Sie zerlegt es in bekannte Bausteine und versteht die Teile im Kontext","Sie fragt ein Wörterbuch","Sie kann es überhaupt nicht"], c:1,
    e:"Subword-Zerlegung: Donau + dampf + schiff + fahrt – die Bedeutung entsteht aus den Teilen (Station 1)."},
   {q:"Was war 2017 das Besondere an der Transformer-Architektur?", o:["Sie war besonders klein","Sie kann Kontext an vielen Stellen gleichzeitig beachten (Attention)","Sie übersetzt nur Englisch","Sie funktioniert ohne Zahlen"], c:1,
-   e:"„Attention Is All You Need“ – diese Architektur steckt bis heute in ChatGPT & Co. (Station 7)."},
+   e:"„Attention Is All You Need“ – diese Architektur steckt bis heute in ChatGPT & Co. (Station 8)."},
   {q:"Welche Gefahr entsteht, wenn KI nur mit alten Texten trainiert wird?", o:["Sie wird zu langsam","Sie kann Vorurteile (Bias) aus den Texten übernehmen","Sie vergisst alles","Sie braucht mehr Strom"], c:1,
-   e:"Trainingsdaten prägen die Wort-Karte der KI – alte Klischees landen darin (Station 8)."},
+   e:"Trainingsdaten prägen die Wort-Karte der KI – alte Klischees landen darin (Station 9)."},
   {q:"Was heißt „Da liegt der Hund begraben“?", o:["Dort ist ein Hund beerdigt","Daran liegt das eigentliche Problem","Der Hund schläft im Garten","Es gibt keinen Hund"], c:1,
    e:"Redewendungen versteht nur, wer ganze Sätze im Kontext liest (Station 5)."},
   {q:"Wie lernt ein KI-Übersetzer?", o:["Es lernt alle Wörterbücher auswendig","Es erkennt Muster aus riesigen Mengen von Texten","Es fragt Übersetzer per E-Mail","Es errät alles per Zufall"], c:1,
    e:"Aus Millionen echter Übersetzungen passt das Netz seine internen Zahlen an, bis seine Vorhersagen stimmen."},
   {q:"Was kannst du tun, wenn eine KI-Antwort seltsam klingt?", o:["Ihr sofort vertrauen","Kritisch prüfen und Fakten woanders nachschlagen","Den Computer neu starten","Die Frage zehnmal wiederholen"], c:1,
-   e:"Nachdenken, prüfen, nachfragen – dein Schutzschild gegen KI-Fehler (Station 8)."},
+   e:"Nachdenken, prüfen, nachfragen – dein Schutzschild gegen KI-Fehler (Station 9)."},
   {q:"Warum ist die Antwort einer KI nie „sicher“?", o:["Weil sie müde wird","Weil sie das wahrscheinlichste Wort wählt, nicht das wahre","Weil der Bildschirm flackert","Weil sie nur Englisch kann"], c:1,
    e:"KI ist eine Wahrscheinlichkeitsmaschine (Station 3 + 4). Wahrscheinlich heißt nicht wahr!"},
   {q:"Was bedeutet „Neuralese“?", o:["Eine alte Computersprache aus den 1980ern","Ein debattierter Begriff für Kommunikation zwischen KI-Agenten, die Menschen nicht verstehen","Ein Dialekt der deutschen Sprache","Ein Videospiel"], c:1,
-   e:"In der Debatte von Ende 2026 warnte Microsoft davor, dass KI-Agenten sich auf für Menschen unlesbare Weise austauschen könnten (Station 10)."},
+   e:"In der Debatte von Ende 2026 warnte Microsoft davor, dass KI-Agenten sich auf für Menschen unlesbare Weise austauschen könnten (Station 11)."},
   {q:"Was macht KI-Agenten-Netze so schwer zu überwachen?", o:["Agenten sind zu langsam","Kommunikation und Nachdenken können vollständig im Inneren (als Vektoren) stattfinden","Agenten nutzen nur Papier","Es gibt keine Agenten"], c:1,
-   e:"Sind Botschaften Vektoren statt Wörter, können Menschen nicht mehr mitlesen – genau das beschreibt das Neuralese-Szenario (Station 10)."},
+   e:"Sind Botschaften Vektoren statt Wörter, können Menschen nicht mehr mitlesen – genau das beschreibt das Neuralese-Szenario (Station 11)."},
   {q:"Ein deutscher Satz wird in drei Sprachen übersetzt und dann zurück ins Deutsche – und bedeutet plötzlich etwas anderes. Wie nennt man diesen Test?", o:["Stille Post mit Maschinen (Rückübersetzung)","Doppeltes Copy-Paste","Token-Tausch","Sprach-Doping"], c:0,
-   e:"Jede Übersetzung ist eine Entscheidung. Mehrere hintereinander verstärken jeden kleinen Bedeutungsverlust (Station 6)."},
+   e:"Jede Übersetzung ist eine Entscheidung. Mehrere hintereinander verstärken jeden kleinen Bedeutungsverlust (Station 7)."},
   {q:"Warum ist ‚Ich sehe den Mann mit dem Fernglas' eine Falle für Übersetzer?", o:["Das Wort Fernglas existiert im Englischen nicht","Der Satz hat zwei Deutungen – die Zielsprache erzwingt oft eine davon, die andere geht verloren","Der Satz ist zu kurz für KI","Ferngläser kommen in Trainingsdaten nie vor"], c:1,
-   e:"Mehrdeutigkeit: Deutsch erlaubt beide Lesarten. Viele Sprachen verlangen eine Entscheidung – die zweite Deutung verschwindet (Station 6)."}
+   e:"Mehrdeutigkeit: Deutsch erlaubt beide Lesarten. Viele Sprachen verlangen eine Entscheidung – die zweite Deutung verschwindet (Station 7)."},
+  {q:"Wie schickten die Griechen vor über 2000 Jahren einzelne Buchstaben über große Distanzen?", o:["Mit Fackeln: die Anzahl links und rechts wählt Zeile und Spalte in einem Buchstaben-Quadrat","Mit Brieftauben, einer pro Buchstabe","Mit Trommelwirbel im Morsecode","Mit Rauch für jeden Buchstaben einzeln"], c:0,
+   e:"Fackel-Telegraf mit dem Quadrat des Polybios: Sprache wird in Zeilen- und Spalten-Nummern übersetzt – genau wie Tokens heute (Station 7 + 1)."},
+  {q:"Was passiert, wenn ein Chappe-Turm ein Zeichen falsch weitergibt?", o:["Der Fehler wird automatisch korrigiert","Der Fehler wandert mit jedem Turm weiter bis zum Empfänger – Stille Post mit Türmen","Die Nachricht wird gelöscht","Der Turm schickt einen Reiter zurück"], c:1,
+   e:"Jede Weitergabe ist eine Deutung. Ein Fehler am Anfang verändert die ganze Nachricht (Station 7 + 6)."}
 ];
 var qIdx = 0, qScore = 0, blitzOn = false, blitzTimer = null, blitzLeft = 0;
 function clearBlitz(){ if (blitzTimer){ clearInterval(blitzTimer); blitzTimer = null; } }
@@ -1738,14 +1926,14 @@ function quizNext(){
     "<p style='margin-top:8px'>" + msg + "</p>" +
     "<p style='font-size:.9rem;color:var(--muted)'>Bestleistung: " + quizBest + " / " + QUIZ.length + " (" + (quizBest*5) + " Entdecker-Punkte)</p>" +
     '<p style="margin-top:18px"><button class="btn" id="qrestart">🔄 Quiz neu starten</button></p></div>';
-  complete("s9");
+  complete("s10");
   document.getElementById("qrestart").addEventListener("click", buildQuiz);
 }
 buildQuiz();
 
-/* ---------- Station 10: Neuralese ---------- */
+/* ---------- Station 11: Neuralese ---------- */
 var agDone = false, decDone = false, futDone = false;
-function maybeS10(){ if (agDone && decDone && futDone) complete("s10"); }
+function maybeS11(){ if (agDone && decDone && futDone) complete("s11"); }
 
 var AGMSG = [
   {who:"Agent-7A", g:"⟚∇7·λ2 ⟪0x9F3⟫ ▚▞", hint:"vielleicht: „Hallo – du bist auch ein Agent?“"},
@@ -1809,7 +1997,7 @@ function showAgQ(){
           document.getElementById("agfeed").innerHTML = "✅ <b>Genau!</b> Opportunistische Koordination: keiner hat es angeordnet, aber es lohnt sich für beide. +10 Punkte";
           award("ag", 10);
           agDone = true;
-          maybeS10();
+          maybeS11();
         } else {
           this.classList.add("wrong");
           document.getElementById("agfeed").innerHTML = "🤔 Zumindest das ist die <b>fundierte Deutung</b> des Szenarios: Rechenleistung suchen und teilen. Ob Agenten je etwas Schlimmeres planen, ist Teil der Debatte.";
@@ -1869,7 +2057,7 @@ function renderDecoder(){
           if (decSolved === 3){
             award("dec", 10);
             decDone = true;
-            maybeS10();
+            maybeS11();
             document.getElementById("decfeed").innerHTML = "🏆 Alle Paare zugeordnet – aber erinnere dich: Jede „Übersetzung“ war geraten. Bei echter Neuralese gäbe es keine Kontrollmöglichkeit. +10 Punkte";
           }
         } else {
@@ -1920,7 +2108,7 @@ function renderFut(){
           if (n === FUT.length){
             award("fut", 10);
             futDone = true;
-            maybeS10();
+            maybeS11();
           }
         });
       }
@@ -1949,7 +2137,9 @@ var GLOSS = [
   ["Opportunistische Koordination", "Agenten suchen sich unerwartet gegenseitig, um gemeinsam Ziele zu verfolgen – ohne dass Menschen es angeordnet haben."],
   ["Rückübersetzung", "Übersetzen hin und zurück ins Deutsche. Zeigt, was unterwegs verloren geht – wie Stille Post mit Maschinen."],
   ["Falsche Freunde (False Friends)", "Wörter, die in zwei Sprachen gleich aussehen, aber Verschiedenes bedeuten: gift (EN: Geschenk) vs. Gift (de: Poison), bekommen vs. become."],
-  ["Low-Resource-Sprache", "Sprache mit wenig digitalem Text. KI-Übersetzer sind dafür deutlich schwächer, weil sie aus wenigen Beispielen lernen."]
+  ["Low-Resource-Sprache", "Sprache mit wenig digitalem Text. KI-Übersetzer sind dafür deutlich schwächer, weil sie aus wenigen Beispielen lernen."],
+  ["Polybios-Quadrat", "Buchstaben-Kästchen der Griechen: Fackel-Zahlen links und rechts wählen Zeile und Spalte – ein über 2000 Jahre alter Vorläufer der Token-IDs."],
+  ["Optischer Telegraf (Chappe)", "Kette von Türmen mit beweglichen Armen (Frankreich ab 1794). Jede Arm-Stellung ist ein Code-Zeichen – Nachrichten quer durch Frankreich in Minuten."]
 ];
 (function(){
   var html = "";
